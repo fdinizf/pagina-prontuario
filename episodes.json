@@ -6,6 +6,7 @@
     "TOCE (Clínica Cirúrgica e Trauma)",
     "PMSUS (Atenção Primária e Ambulatório)",
     "NCS",
+    "UTI",
     "Outros"
   ],
   "rules": [
@@ -40,7 +41,10 @@
     {"match":"^(NCS\\.-\\.)?SP\\.3\\.1","module":"NCS","complex":"NCS complexo 3","submodule":"SP 3.1 – Dermatologia Infecciosa (Herpes Zoster e Hanseníase)"},
     {"match":"^(NCS\\.-\\.)?SP\\.3\\.2","module":"NCS","complex":"NCS complexo 3","submodule":"SP 3.2 – Doenças Exantemáticas na Infância"},
     {"match":"^(NCS\\.-\\.)?SP\\.3\\.3","module":"NCS","complex":"NCS complexo 3","submodule":"Reumatologia (Lúpus Eritematoso Sistêmico)"},
-    {"match":"^(NCS\\.-\\.)?SP\\.3\\.4","module":"NCS","complex":"NCS complexo 3","submodule":"SP 3.4 – Psoríase"}
+    {"match":"^(NCS\\.-\\.)?SP\\.3\\.4","module":"NCS","complex":"NCS complexo 3","submodule":"SP 3.4 – Psoríase"},
+    {"match":"^UTI\\.-\\.Trauma\\.e\\.multiplas\\.vitimas\\.m4a$","module":"UTI","submodule":"Trauma e múltiplas vítimas"},
+    {"match":"^UTI\\.-\\.Epilepsia\\.e\\.crises\\.convulsivas\\.m4a$","module":"UTI","submodule":"Epilepsia e crises convulsivas"},
+    {"match":"^UTI\\.-\\.IAM\\.e\\.AVC\\.m4a$","module":"UTI","submodule":"IAM e AVC"}
   ],
   "titles": {
     "HMEC.-.Cuidados.pos-PCR.m4a": "Cuidados pós-PCR",
@@ -63,6 +67,9 @@
     "SP 3.4 - Psoríase pt 2.m4a": "SP 3.4 – Psoríase — parte 2",
     "SP 3.4 - Psoríase pt 3.m4a": "SP 3.4 – Psoríase — parte 3",
     "Diretriz Brasileira de SCA 2025 - pt 1.m4a": "Diretriz Brasileira de SCA 2025 — parte 1",
-    "Diretriz Brasileira de SCA 2025 - pt 2.m4a": "Diretriz Brasileira de SCA 2025 — parte 2"
+    "Diretriz Brasileira de SCA 2025 - pt 2.m4a": "Diretriz Brasileira de SCA 2025 — parte 2",
+    "UTI.-.Trauma.e.multiplas.vitimas.m4a": "Trauma e múltiplas vítimas",
+    "UTI.-.Epilepsia.e.crises.convulsivas.m4a": "Epilepsia e crises convulsivas",
+    "UTI.-.IAM.e.AVC.m4a": "IAM e AVC"
   }
 }
