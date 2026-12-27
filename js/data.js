@@ -272,6 +272,79 @@ export class DataManager {
   }
 
   /**
+   * Adiciona à seção temporária os áudios válidos da release ausentes do catálogo
+   */
+  static addUncataloguedReleaseAssets() {
+    const specialties = this.catalog?.specialties;
+    if (!Array.isArray(specialties) || specialties.length === 0) return 0;
+
+    const catalogKeys = new Set();
+    for (const specialty of specialties) {
+      for (const syndrome of specialty.syndromes || []) {
+        for (const condition of syndrome.conditions || []) {
+          for (const episode of condition.episodes || []) {
+            if (typeof episode.key === 'string') catalogKeys.add(episode.key);
+          }
+        }
+      }
+    }
+
+    const seenAssets = new Set();
+    const newEpisodes = [];
+    for (const asset of this.releaseAssets) {
+      if (
+        !asset ||
+        typeof asset.name !== 'string' ||
+        !asset.name.trim() ||
+        typeof asset.browser_download_url !== 'string' ||
+        !VALIDATORS.isValidAudioUrl(asset.browser_download_url, asset.name) ||
+        catalogKeys.has(asset.name) ||
+        seenAssets.has(asset.name)
+      ) {
+        continue;
+      }
+
+      seenAssets.add(asset.name);
+      const catalogTitle = this.catalog.titles?.[asset.name];
+      newEpisodes.push({
+        key: asset.name,
+        title: typeof catalogTitle === 'string' && catalogTitle.trim()
+          ? catalogTitle.trim()
+          : this.titleFromFilename(asset.name),
+        description: '',
+        sources: []
+      });
+    }
+
+    if (newEpisodes.length === 0) return 0;
+
+    let specialtyId = 'NOVOS_AUDIOS';
+    let suffix = 1;
+    while (specialties.some(specialty => specialty.id === specialtyId)) {
+      specialtyId = `NOVOS_AUDIOS_${suffix}`;
+      suffix += 1;
+    }
+
+    specialties.unshift({
+      id: specialtyId,
+      name: 'Novos áudios',
+      order: 0,
+      syndromes: [{
+        id: 'AGUARDANDO_CLASSIFICACAO',
+        name: 'Aguardando classificação',
+        conditions: [{
+          id: 'SEM_CLASSIFICACAO',
+          name: 'Sem classificação',
+          episodes: newEpisodes
+        }]
+      }]
+    });
+
+    this.catalog.total_episodes = this.countTotalEpisodes(specialties);
+    return newEpisodes.length;
+  }
+
+  /**
    * Carrega dados completos (release + catálogo)
    */
   static async loadAll() {
@@ -326,6 +399,7 @@ export class DataManager {
         throw releaseResult.reason;
       }
 
+      this.addUncataloguedReleaseAssets();
       const totalEpisodes = this.countTotalEpisodes(loadedCatalog.specialties);
 
       return {

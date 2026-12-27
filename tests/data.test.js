@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { CONFIG } from '../js/config.js';
 import { DataManager } from '../js/data.js';
 
 const audioUrl = filename =>
@@ -45,6 +46,74 @@ test('builds tracks from hierarchical catalog entries with matching release asse
     hierarchyPath: 'CARDIO|||SCA|||IAM',
     url: audioUrl('IAM.m4a')
   }]);
+});
+
+test('loadAll adds new valid release audio to the uncategorized catalog section', async () => {
+  const catalog = {
+    total_episodes: 1,
+    specialties: [{
+      id: 'CARDIO',
+      name: 'Cardiologia',
+      syndromes: [{
+        id: 'SCA',
+        name: 'Síndrome coronariana',
+        conditions: [{
+          id: 'IAM',
+          name: 'Infarto',
+          episodes: [{ key: 'IAM.m4a', title: 'Aula de IAM' }]
+        }]
+      }]
+    }]
+  };
+  const release = {
+    assets: [
+      { name: 'IAM.m4a', browser_download_url: audioUrl('IAM.m4a') },
+      { name: 'new_audio_part.m4a', browser_download_url: audioUrl('new_audio_part.m4a') },
+      { name: 'new_audio_part.m4a', browser_download_url: audioUrl('new_audio_part.m4a') },
+      { name: 'invalid.txt', browser_download_url: audioUrl('invalid.txt') },
+      { name: 'unsafe.m4a', browser_download_url: 'https://example.com/unsafe.m4a' }
+    ]
+  };
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async url => new Response(
+    JSON.stringify(url === CONFIG.API.RELEASE ? release : catalog),
+    { headers: { 'content-type': 'application/json' } }
+  );
+
+  try {
+    const result = await DataManager.loadAll();
+    const newSection = result.catalog.specialties[0];
+
+    assert.equal(newSection.id, 'NOVOS_AUDIOS');
+    assert.equal(newSection.name, 'Novos áudios');
+    assert.deepEqual(
+      newSection.syndromes[0].conditions[0].episodes,
+      [{
+        key: 'new_audio_part.m4a',
+        title: 'new audio part',
+        description: '',
+        sources: []
+      }]
+    );
+    assert.equal(result.catalog.total_episodes, 2);
+    assert.equal(result.episodeCount, 2);
+
+    assert.equal(DataManager.addUncataloguedReleaseAssets(), 0);
+    assert.equal(result.catalog.specialties[0].syndromes[0].conditions[0].episodes.length, 1);
+
+    const tracks = DataManager.getAllEpisodesFlat();
+    assert.equal(tracks.length, 2);
+    assert.deepEqual(
+      tracks.map(track => [track.key, track.title]),
+      [
+        ['new_audio_part.m4a', 'new audio part'],
+        ['IAM.m4a', 'Aula de IAM']
+      ]
+    );
+    assert.equal(tracks[0].url, audioUrl('new_audio_part.m4a'));
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
 
 test('builds tracks from legacy release assets and applies catalog titles and rules', () => {

@@ -6,6 +6,8 @@ Aplicação web para explorar o catálogo de episódios e reproduzir os áudios 
 
 Sirva este diretório com um servidor HTTP estático e abra a raiz do projeto. O catálogo fica em `episodes.json`; os áudios são carregados da release deste repositório.
 
+Áudios válidos adicionados à release aparecem automaticamente na seção “Novos áudios” até serem classificados no catálogo.
+
 Execute os testes com:
 
 ```sh
