@@ -4,44 +4,329 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#24151f">
-  <title>R.A.P.I.D.I.M</title>
+  <meta name="description" content="R.A.P.I.D.I.M - Revisão e Atualização de Patologias e Indicações Diagnósticas Inteligentes em Medicina">
+
+  <title>🎙️ R.A.P.I.D.I.M</title>
+
+  <!-- CSS - ORDEM IMPORTANTE -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/player.css">
+  <link rel="stylesheet" href="css/catalog.css">
+  <link rel="stylesheet" href="css/accordion.css">
+
+  <style>
+    @media (max-width: 650px) {
+      body {
+        padding-bottom: 155px;
+      }
+
+      header {
+        padding: 0.35rem 0.7rem;
+      }
+
+      .header-inner {
+        gap: 0.4rem;
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      h1 {
+        font-size: 1.15rem;
+      }
+
+      .tagline {
+        display: none;
+      }
+
+      .toolbar {
+        width: 100%;
+        gap: 0.35rem;
+        flex-wrap: nowrap;
+      }
+
+      .toolbar input {
+        flex: 1;
+        min-width: 0;
+        width: auto;
+        padding: 0.45rem 0.7rem;
+      }
+
+      .toolbar .btn {
+        min-height: 36px;
+        padding: 0.35rem 0.55rem;
+      }
+
+      .toolbar .round-btn {
+        width: 36px;
+        height: 36px;
+        min-height: 36px;
+      }
+
+      .player-container {
+        padding-bottom: 155px;
+      }
+
+      .player-container.is-collapsed .player-times,
+      .player-container.is-collapsed .player-controls > :not(#playerPlayPause),
+      .player-container.is-collapsed .player-bookmark-form {
+        display: none;
+      }
+
+      .player-container.is-collapsed .player-now {
+        font-size: 0.85rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        padding-right: 5rem;
+        margin-bottom: 0.1rem;
+      }
+
+      .player-container.is-collapsed .player-seek-wrap {
+        height: 20px;
+        margin: 0 0.4rem;
+      }
+
+      .player-container.is-collapsed .player-controls {
+        margin: 0;
+      }
+
+      .player-container.is-collapsed #playerPlayPause {
+        width: 42px;
+        height: 42px;
+        min-height: 42px;
+        font-size: 1.1rem;
+      }
+
+      .player-toggle {
+        position: absolute;
+        right: 0.7rem;
+        top: 0.55rem;
+        z-index: 2;
+        min-height: 32px;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+        border: 1px solid var(--accent);
+        background: var(--control);
+        color: var(--text);
+        font-size: 0.75rem;
+      }
+
+      .player-toggle[hidden] {
+        display: none;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
 </head>
 <body>
-  <p id="loadMessage" style="font:16px system-ui,sans-serif;padding:1rem">Carregando o prontuário…</p>
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>🎙️ R.A.P.I.D.I.M</h1>
+        <span class="tagline">Revisão e Atualização de Patologias e Indicações Diagnósticas Inteligentes em Medicina</span>
+      </div>
+      <div class="toolbar">
+        <input
+          id="search"
+          type="search"
+          placeholder="🔎 Buscar áudio ou assunto…"
+          aria-label="Buscar áudio"
+          class="hidden"
+        >
+        <button
+          id="favoritesBtn"
+          class="btn"
+          type="button"
+          aria-pressed="false"
+          class="hidden"
+        >☆ Favoritos</button>
+        <button
+          id="themeToggle"
+          class="btn round-btn"
+          type="button"
+          aria-label="Alternar tema"
+          title="Alternar tema"
+          data-theme-toggle
+        >☀</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main></main>
+
+  <!-- PLAYER (Reprodutor) -->
+  <section class="player-container" id="playerContainer" aria-label="Reprodutor de áudio">
+    <!-- Elemento de áudio -->
+    <audio id="audioElement" preload="metadata"></audio>
+
+    <!-- Track atual -->
+    <p class="player-now empty" id="playerNow">Selecione um áudio para reproduzir</p>
+
+    <!-- Barra de progresso -->
+    <div class="player-seek-wrap">
+      <span class="player-pig" id="playerPig" aria-hidden="true">🐷</span>
+      <input
+        class="player-seek"
+        id="playerSeek"
+        type="range"
+        min="0"
+        max="1000"
+        value="0"
+        aria-label="Posição do áudio"
+      >
+    </div>
+
+    <!-- Tempos -->
+    <div class="player-times">
+      <div class="player-time-box">
+        <span>Decorrido</span>
+        <strong data-current-time>0:00</strong>
+      </div>
+      <div class="player-time-box">
+        <span>Duração</span>
+        <strong data-duration>0:00</strong>
+      </div>
+    </div>
+
+    <!-- Controles de reprodução -->
+    <div class="player-controls">
+      <button
+        class="btn round-btn"
+        data-previous
+        type="button"
+        aria-label="Áudio anterior"
+        title="Áudio anterior"
+      >⏮</button>
+
+      <button
+        class="btn round-btn"
+        data-back-10
+        type="button"
+        aria-label="Voltar 10 segundos"
+        title="Voltar 10 segundos"
+      >⏪<small>10</small></button>
+
+      <button
+        class="btn round-btn play-main"
+        id="playerPlayPause"
+        data-play-pause
+        type="button"
+        aria-label="Reproduzir"
+        title="Reproduzir"
+      >▶</button>
+
+      <button
+        class="btn round-btn"
+        data-forward-30
+        type="button"
+        aria-label="Adiantar 30 segundos"
+        title="Adiantar 30 segundos"
+      >⏩<small>30</small></button>
+
+      <button
+        class="btn round-btn"
+        data-next
+        type="button"
+        aria-label="Próximo áudio"
+        title="Próximo áudio"
+      >⏭</button>
+
+      <button
+        class="btn"
+        data-continuous
+        type="button"
+        aria-pressed="false"
+      >🔁 Contínuo: não</button>
+
+      <label class="text-small" for="playerSpeed">Velocidade</label>
+      <select class="speed" id="playerSpeed" aria-label="Velocidade de reprodução">
+        <option value="1">1,0×</option>
+        <option value="1.25">1,25×</option>
+        <option value="1.5">1,5×</option>
+        <option value="1.8">1,8×</option>
+        <option value="2">2,0×</option>
+      </select>
+
+      <label class="text-small" for="playerVolume">🔊</label>
+      <input
+        class="volume"
+        id="playerVolume"
+        type="range"
+        min="0"
+        max="1"
+        step="0.05"
+        value="1"
+        aria-label="Volume"
+      >
+    </div>
+
+    <!-- Formulário de bookmark -->
+    <form class="player-bookmark-form" id="playerBookmarkForm">
+      <input
+        id="playerBookmarkText"
+        type="text"
+        maxlength="50"
+        placeholder="Comentário neste momento (máx. 50 caracteres)"
+        aria-label="Comentário com timestamp"
+        required
+      >
+      <span class="char-count">0/50</span>
+      <button class="btn" type="submit">
+        ➕ Adicionar em <span data-bookmark-timestamp>0:00</span>
+      </button>
+    </form>
+
+    <!-- Toggle para mobile -->
+    <button
+      class="player-toggle hidden"
+      id="playerToggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="playerContainer"
+    >Expandir</button>
+  </section>
+
+  <!-- APP (Module entry point) -->
+  <script type="module" src="js/app.js"></script>
+
+  <!-- Script para mobile player toggle -->
   <script>
-    (async()=>{
-      const source='https://raw.githubusercontent.com/fdinizf/pagina-prontuario/947733664674764d2949381926022e89e178e07a/index.html';
-      try{
-        const response=await fetch(source,{cache:'no-store'});
-        if(!response.ok)throw Error('HTTP '+response.status);
-        let html=await response.text();
-        const css='\n@media(max-width:650px){body{padding-bottom:155px}header{padding:.35rem .7rem}.header-inner{gap:.4rem}.brand{min-width:0}h1{font-size:1.15rem}.tagline{display:none}.toolbar{width:100%;gap:.35rem;flex-wrap:nowrap}.toolbar input{flex:1;min-width:0;width:auto;padding:.45rem .7rem}.toolbar .btn{min-height:36px;padding:.35rem .55rem}.toolbar .round-btn{width:36px;height:36px;min-height:36px}.player{padding:.6rem}.player.is-collapsed .times,.player.is-collapsed .controls>:not(#playPause),.player.is-collapsed .bookmark-form{display:none}.player.is-collapsed .now{font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:5rem;margin-bottom:.1rem}.player.is-collapsed .seek-wrap{height:20px;margin:0 .4rem}.player.is-collapsed .controls{margin:0}.player.is-collapsed #playPause{width:42px;height:42px;min-height:42px;font-size:1.1rem}.player-toggle{position:absolute;right:.7rem;top:.55rem;z-index:2;min-height:32px;padding:.2rem .55rem;border-radius:999px;border:1px solid var(--accent);background:var(--control);color:var(--text);font-size:.75rem}.player-toggle[hidden]{display:none}}';
-        html=html.replace('</style>',css+'\n</style>');
-        html=html.replace(/(<p class="now" id="nowPlaying">[\s\S]*?<\/p>)/,'$1<button class="player-toggle" id="playerToggle" type="button" aria-expanded="false" aria-controls="playerDetails" hidden>Expandir</button>');
-        html=html.replace('<div class="times">','<div id="playerDetails"><div class="times">');
-        html=html.replace(/(<form class="bookmark-form" id="bookmarkForm">[\s\S]*?<\/form>)\s*(<\/section>\s*<script>)/,'$1</div>\n  $2');
-        document.open();
-        document.write(html);
-        document.close();
-        const player=document.querySelector('.player');
-        const toggle=document.getElementById('playerToggle');
-        const mobile=window.matchMedia('(max-width:650px)');
-        function syncPlayer(){
-          if(mobile.matches){player.classList.add('is-collapsed');toggle.hidden=false;toggle.setAttribute('aria-expanded','false');toggle.textContent='Expandir'}
-          else{player.classList.remove('is-collapsed');toggle.hidden=true;toggle.setAttribute('aria-expanded','true')}
-        }
-        toggle.addEventListener('click',()=>{
-          const expanded=player.classList.toggle('is-collapsed')===false;
-          toggle.setAttribute('aria-expanded',String(expanded));
-          toggle.textContent=expanded?'Recolher':'Expandir';
-        });
-        mobile.addEventListener('change',syncPlayer);
-        syncPlayer();
-      }catch(error){
-        document.body.innerHTML='<p style="font:16px system-ui,sans-serif;padding:1rem">Não foi possível carregar o prontuário. Verifique a conexão e tente novamente.</p>';
-        console.error('Falha ao carregar o prontuário:',error);
+    // Este script roda ANTES do app.js para detectar mobile
+    const mobile = window.matchMedia('(max-width: 650px)');
+    const player = document.querySelector('.player-container');
+    const toggle = document.getElementById('playerToggle');
+
+    function syncPlayer() {
+      if (mobile.matches) {
+        player.classList.add('is-collapsed');
+        toggle.hidden = false;
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.textContent = 'Expandir';
+      } else {
+        player.classList.remove('is-collapsed');
+        toggle.hidden = true;
+        toggle.setAttribute('aria-expanded', 'true');
       }
-    })();
+    }
+
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        const expanded = player.classList.toggle('is-collapsed') === false;
+        toggle.setAttribute('aria-expanded', String(expanded));
+        toggle.textContent = expanded ? 'Recolher' : 'Expandir';
+      });
+    }
+
+    mobile.addEventListener('change', syncPlayer);
+    syncPlayer();
   </script>
 </body>
 </html>

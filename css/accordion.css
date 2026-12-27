@@ -1,0 +1,881 @@
+/* ============================================================================
+   accordion.css - Estilos para acordeom de 3 níveis
+   Especialidade > Síndrome > Condição > Episódios
+   ============================================================================ */
+
+/* ============================================================================
+   CONTAINER PRINCIPAL
+   ============================================================================ */
+
+.specialties-container {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* ============================================================================
+   NÍVEL 1: ESPECIALIDADE
+   ============================================================================ */
+
+.specialty {
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  background: var(--panel);
+  transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+}
+
+.specialty > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 1rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  background: linear-gradient(135deg, var(--panel) 0%, color-mix(in srgb, var(--panel2) 50%, var(--panel)) 100%);
+  color: var(--accent-strong);
+  transition: background 0.15s, color 0.15s;
+  user-select: none;
+}
+
+.specialty > summary:hover {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--panel2) 30%, var(--panel)) 0%, color-mix(in srgb, var(--panel2) 60%, var(--panel)) 100%);
+  color: var(--accent-strong);
+}
+
+.specialty > summary::-webkit-details-marker {
+  display: none;
+}
+
+.specialty > summary:before {
+  content: '📚';
+  margin-right: 0.5rem;
+  font-size: 1.3rem;
+}
+
+.specialty > summary:after {
+  content: '➕';
+  color: var(--accent);
+  font-size: 1.2rem;
+  margin-left: auto;
+  min-width: 1.5rem;
+  text-align: right;
+}
+
+.specialty[open] > summary:after {
+  content: '➖';
+}
+
+.specialty[open] {
+  border-color: color-mix(in srgb, var(--accent) 70%, var(--line));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent), 0 4px 16px #09050920;
+  background: color-mix(in srgb, var(--accent) 3%, var(--panel));
+}
+
+.specialty[open] > summary {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, var(--panel)) 0%, color-mix(in srgb, var(--accent) 8%, var(--panel2)) 100%);
+  border-bottom: 2px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+}
+
+.specialty-count {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+  margin-left: auto;
+  min-width: 100px;
+  text-align: right;
+}
+
+/* ============================================================================
+   NÍVEL 2: SÍNDROME
+   ============================================================================ */
+
+.syndrome {
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  margin: 0.8rem 1rem;
+  background: color-mix(in srgb, var(--panel2) 50%, var(--panel));
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.syndrome > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--accent-strong);
+  font-size: 1rem;
+  font-weight: 650;
+  background: color-mix(in srgb, var(--panel2) 60%, var(--panel));
+  transition: background 0.15s, color 0.15s;
+  user-select: none;
+}
+
+.syndrome > summary:hover {
+  background: color-mix(in srgb, var(--panel2) 70%, var(--panel));
+  color: var(--accent-strong);
+}
+
+.syndrome > summary::-webkit-details-marker {
+  display: none;
+}
+
+.syndrome > summary:before {
+  content: '🔬';
+  margin-right: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.syndrome > summary:after {
+  content: '➕';
+  color: var(--accent);
+  font-size: 1rem;
+  margin-left: auto;
+  min-width: 1.2rem;
+  text-align: right;
+}
+
+.syndrome[open] > summary:after {
+  content: '➖';
+}
+
+.syndrome[open] {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent), inset 2px 0 0 color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 2%, var(--panel));
+}
+
+.syndrome[open] > summary {
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel2));
+  border-bottom: 1.5px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+}
+
+.syndrome-count {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+  margin-left: auto;
+  min-width: 70px;
+  text-align: right;
+}
+
+/* ============================================================================
+   NÍVEL 3: CONDIÇÃO
+   ============================================================================ */
+
+.condition {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 0.5rem 1.5rem;
+  background: color-mix(in srgb, var(--panel2) 25%, var(--panel));
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.condition > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.65rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--panel2) 35%, var(--panel));
+  transition: background 0.15s, color 0.15s;
+  user-select: none;
+}
+
+.condition > summary:hover {
+  background: color-mix(in srgb, var(--panel2) 45%, var(--panel));
+  color: var(--accent-strong);
+}
+
+.condition > summary::-webkit-details-marker {
+  display: none;
+}
+
+.condition > summary:before {
+  content: '📋';
+  margin-right: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.condition > summary:after {
+  content: '➕';
+  color: var(--accent);
+  font-size: 0.9rem;
+  margin-left: auto;
+  min-width: 1rem;
+  text-align: right;
+}
+
+.condition[open] > summary:after {
+  content: '➖';
+}
+
+.condition[open] {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  box-shadow: inset 2px 0 0 var(--accent);
+  background: color-mix(in srgb, var(--accent) 1%, var(--panel));
+}
+
+.condition[open] > summary {
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel2));
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line));
+  color: var(--accent-strong);
+}
+
+.condition-count {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  margin-left: auto;
+  min-width: 60px;
+  text-align: right;
+}
+
+/* ============================================================================
+   NÍVEL 4: EPISÓDIOS
+   ============================================================================ */
+
+.audio-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+  padding: 0.55rem 0.5rem;
+  margin: 0 0.5rem;
+  border-radius: 8px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.audio-row:first-child {
+  border-top: none;
+  padding-top: 0.75rem;
+  margin-top: 0.3rem;
+}
+
+.audio-row:last-child {
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.3rem;
+}
+
+.audio-row.is-playing {
+  background: color-mix(in srgb, var(--accent) 15%, var(--panel));
+  border-top-color: var(--accent);
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+.audio-row:hover {
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+}
+
+.episode-play {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel2);
+  color: var(--accent-strong);
+  font-size: 0.95rem;
+  transition: transform 0.15s, background 0.15s, border-color 0.15s;
+  cursor: pointer;
+}
+
+.episode-play:hover {
+  transform: scale(1.08);
+  background: var(--control-hover);
+  border-color: var(--accent);
+}
+
+.audio-row.is-playing .episode-play {
+  background: var(--accent);
+  color: #28121f;
+  border-color: var(--accent-strong);
+}
+
+.episode-title {
+  flex: 1;
+  min-width: 0;
+  padding: 0.3rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-weight: 400;
+  cursor: pointer;
+  transition: color 0.15s;
+  font-size: 0.95rem;
+}
+
+.episode-title:hover,
+.episode-title.current {
+  color: var(--accent-strong);
+}
+
+.audio-row.is-playing .episode-title {
+  color: var(--accent-strong);
+  font-weight: 650;
+}
+
+.heard {
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  user-select: none;
+}
+
+.heard input {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.fav {
+  width: 36px;
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--panel2);
+  color: var(--muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+  display: grid;
+  place-items: center;
+}
+
+.fav:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.fav.active {
+  color: #ff6b9f;
+  border-color: #ff6b9f;
+}
+
+/* ============================================================================
+   ESTADOS
+   ============================================================================ */
+
+.empty-state {
+  font-size: 0.82rem;
+  color: var(--muted);
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+/* ============================================================================
+   ANIMAÇÕES
+   ============================================================================ */
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.specialty[open] .syndrome,
+.syndrome[open] .condition,
+.condition[open] .audio-row {
+  animation: slideDown 0.15s ease-out;
+}
+
+/* ============================================================================
+   RESPONSIVIDADE
+   ============================================================================ */
+
+@media (max-width: 850px) {
+  .specialty > summary {
+    padding: 0.9rem 1rem;
+    font-size: 1rem;
+  }
+
+  .specialty-count {
+    font-size: 0.8rem;
+  }
+
+  .syndrome > summary {
+    padding: 0.75rem 0.9rem;
+    font-size: 0.95rem;
+  }
+
+  .syndrome-count {
+    font-size: 0.75rem;
+  }
+
+  .condition > summary {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .condition-count {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 650px) {
+  .specialty {
+    margin-bottom: 0.75rem;
+    border-radius: 12px;
+  }
+
+  .specialty > summary {
+    padding: 0.75rem 0.8rem;
+    font-size: 1rem;
+  }
+
+  .specialty > summary:before {
+    font-size: 1.1rem;
+  }
+
+  .specialty > summary:after {
+    font-size: 1rem;
+  }
+
+  .syndrome {
+    margin: 0.6rem 0.8rem;
+    border-radius: 10px;
+  }
+
+  .syndrome > summary {
+    padding: 0.7rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .syndrome > summary:before {
+    font-size: 1rem;
+  }
+
+  .condition {
+    margin: 0.4rem 1.2rem;
+    border-radius: 8px;
+  }
+
+  .condition > summary {
+    padding: 0.6rem 0.75rem;
+    font-size: 0.88rem;
+  }
+
+  .condition > summary:before {
+    font-size: 0.9rem;
+  }
+
+  .audio-row {
+    gap: 0.5rem;
+    padding: 0.5rem 0.4rem;
+    margin: 0 0.4rem;
+  }
+
+  .episode-play {
+    width: 32px;
+    height: 32px;
+    font-size: 0.85rem;
+  }
+
+  .fav {
+    width: 32px;
+    height: 32px;
+  }
+
+  .heard {
+    font-size: 0.75rem;
+  }
+
+  .episode-title {
+    font-size: 0.9rem;
+  }
+
+  .specialty-count,
+  .syndrome-count,
+  .condition-count {
+    min-width: auto;
+  }
+}
+
+/* ============================================================================
+   TEMAS
+   ============================================================================ */
+
+body.light .specialty > summary {
+  background: linear-gradient(135deg, var(--panel) 0%, color-mix(in srgb, var(--panel2) 40%, var(--panel)) 100%);
+  color: var(--accent);
+}
+
+body.light .specialty[open] > summary {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, var(--panel)) 0%, color-mix(in srgb, var(--accent) 6%, var(--panel2)) 100%);
+}
+
+body.light .syndrome > summary {
+  background: color-mix(in srgb, var(--panel2) 50%, var(--panel));
+  color: var(--accent);
+}
+
+body.light .syndrome[open] > summary {
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel2));
+}
+
+body.light .condition > summary {
+  background: color-mix(in srgb, var(--panel2) 30%, var(--panel));
+  color: var(--text);
+}
+
+body.light .condition[open] > summary {
+  background: color-mix(in srgb, var(--accent) 7%, var(--panel2));
+  color: var(--accent);
+}/**
+ * STORAGE.JS - Wrapper para localStorage com validação
+ * ============================================================================
+ */
+
+import { CONFIG, VALIDATORS } from './config.js';
+
+/**
+ * Verifica disponibilidade de localStorage
+ */
+export const isStorageAvailable = (() => {
+  try {
+    const test = '__prontuario_storage_test__';
+    localStorage.setItem(test, '1');
+    localStorage.removeItem(test);
+    return true;
+  } catch (error) {
+    console.warn('localStorage indisponível:', error);
+    return false;
+  }
+})();
+
+/**
+ * Classe para gerenciar armazenamento local
+ */
+export class LocalStorage {
+  /**
+   * Lê valor do localStorage com fallback
+   */
+  static read(key, fallback) {
+    if (!isStorageAvailable) return fallback;
+
+    try {
+      const value = localStorage.getItem(key);
+      if (value === null) return fallback;
+      return JSON.parse(value);
+    } catch (error) {
+      console.warn(`Falha lendo ${key}; dados inválidos foram ignorados`, error);
+      return fallback;
+    }
+  }
+
+  /**
+   * Escreve valor no localStorage
+   */
+  static write(key, value) {
+    if (!isStorageAvailable) return false;
+
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (error) {
+      console.warn(
+        `Falha salvando ${key}; o armazenamento pode estar cheio ou bloqueado`,
+        error
+      );
+      return false;
+    }
+  }
+
+  /**
+   * Remove valor do localStorage
+   */
+  static remove(key) {
+    if (!isStorageAvailable) return false;
+
+    try {
+      localStorage.removeItem(key);
+      return true;
+    } catch (error) {
+      console.warn(`Falha removendo ${key}`, error);
+      return false;
+    }
+  }
+
+  /**
+   * Limpa todo o localStorage
+   */
+  static clear() {
+    if (!isStorageAvailable) return false;
+
+    try {
+      localStorage.clear();
+      return true;
+    } catch (error) {
+      console.warn('Falha limpando localStorage', error);
+      return false;
+    }
+  }
+}
+
+/**
+ * Gerenciador de Favoritos
+ */
+export class FavoritesManager {
+  static #storage_key = CONFIG.STORAGE.FAVORITES;
+  static #favorites = new Set();
+
+  static init() {
+    const stored = LocalStorage.read(this.#storage_key, []);
+    this.#favorites = new Set(VALIDATORS.sanitizeStringArray(stored));
+  }
+
+  static add(key) {
+    this.#favorites.add(key);
+    this.#persist();
+  }
+
+  static remove(key) {
+    this.#favorites.delete(key);
+    this.#persist();
+  }
+
+  static toggle(key) {
+    if (this.#favorites.has(key)) {
+      this.remove(key);
+      return false;
+    } else {
+      this.add(key);
+      return true;
+    }
+  }
+
+  static has(key) {
+    return this.#favorites.has(key);
+  }
+
+  static getAll() {
+    return new Set(this.#favorites);
+  }
+
+  static #persist() {
+    LocalStorage.write(this.#storage_key, [...this.#favorites]);
+  }
+}
+
+/**
+ * Gerenciador de Ouvidos
+ */
+export class HeardManager {
+  static #storage_key = CONFIG.STORAGE.HEARD;
+  static #heard = new Set();
+
+  static init() {
+    const stored = LocalStorage.read(this.#storage_key, []);
+    this.#heard = new Set(VALIDATORS.sanitizeStringArray(stored));
+  }
+
+  static add(key) {
+    this.#heard.add(key);
+    this.#persist();
+  }
+
+  static remove(key) {
+    this.#heard.delete(key);
+    this.#persist();
+  }
+
+  static toggle(key) {
+    if (this.#heard.has(key)) {
+      this.remove(key);
+      return false;
+    } else {
+      this.add(key);
+      return true;
+    }
+  }
+
+  static has(key) {
+    return this.#heard.has(key);
+  }
+
+  static getAll() {
+    return new Set(this.#heard);
+  }
+
+  static #persist() {
+    LocalStorage.write(this.#storage_key, [...this.#heard]);
+  }
+}
+
+/**
+ * Gerenciador de Histórico
+ */
+export class HistoryManager {
+  static #storage_key = CONFIG.STORAGE.HISTORY;
+  static #history = [];
+
+  static init() {
+    const stored = LocalStorage.read(this.#storage_key, []);
+    this.#history = VALIDATORS.sanitizeHistory(stored);
+  }
+
+  static add(key) {
+    this.#history = VALIDATORS.sanitizeHistory([
+      { key, playedAt: new Date().toISOString() },
+      ...this.#history
+    ]);
+    this.#persist();
+  }
+
+  static getRecent(limit = 10) {
+    return this.#history.slice(0, limit);
+  }
+
+  static getAll() {
+    return [...this.#history];
+  }
+
+  static clear() {
+    this.#history = [];
+    this.#persist();
+  }
+
+  static #persist() {
+    LocalStorage.write(this.#storage_key, this.#history);
+  }
+}
+
+/**
+ * Gerenciador de Bookmarks (Marcações)
+ */
+export class BookmarksManager {
+  static #storage_key = CONFIG.STORAGE.BOOKMARKS;
+  static #bookmarks = {};
+
+  static init() {
+    const stored = LocalStorage.read(this.#storage_key, {});
+    this.#bookmarks = VALIDATORS.sanitizeBookmarks(stored);
+  }
+
+  static add(episodeKey, time, text) {
+    if (!this.#bookmarks[episodeKey]) {
+      this.#bookmarks[episodeKey] = [];
+    }
+
+    const bookmark = {
+      id: String(Date.now()),
+      time: Number(time),
+      text: String(text).trim().slice(0, CONFIG.LIMITS.BOOKMARK_TEXT_MAX)
+    };
+
+    this.#bookmarks[episodeKey].push(bookmark);
+    this.#bookmarks = VALIDATORS.sanitizeBookmarks(this.#bookmarks);
+    this.#persist();
+
+    return bookmark;
+  }
+
+  static remove(episodeKey, bookmarkId) {
+    if (!this.#bookmarks[episodeKey]) return false;
+
+    this.#bookmarks[episodeKey] = this.#bookmarks[episodeKey].filter(b => b.id !== bookmarkId);
+
+    if (!this.#bookmarks[episodeKey].length) {
+      delete this.#bookmarks[episodeKey];
+    }
+
+    this.#persist();
+    return true;
+  }
+
+  static getForEpisode(episodeKey) {
+    return this.#bookmarks[episodeKey] || [];
+  }
+
+  static getAll() {
+    return JSON.parse(JSON.stringify(this.#bookmarks));
+  }
+
+  static clear() {
+    this.#bookmarks = {};
+    this.#persist();
+  }
+
+  static #persist() {
+    LocalStorage.write(this.#storage_key, this.#bookmarks);
+  }
+}
+
+/**
+ * Gerenciador de Tema
+ */
+export class ThemeManager {
+  static #storage_key = CONFIG.STORAGE.THEME;
+  static #theme = 'dark';
+
+  static init() {
+    this.#theme = LocalStorage.read(this.#storage_key, 'dark');
+    this.apply(this.#theme);
+  }
+
+  static get() {
+    return this.#theme;
+  }
+
+  static toggle() {
+    this.#theme = this.#theme === 'dark' ? 'light' : 'dark';
+    this.apply(this.#theme);
+    LocalStorage.write(this.#storage_key, this.#theme);
+    return this.#theme;
+  }
+
+  static apply(theme) {
+    if (theme === 'light') {
+      document.body.classList.add('light');
+    } else {
+      document.body.classList.remove('light');
+    }
+    this.#theme = theme;
+  }
+}
+
+/**
+ * Inicializa todos os gerenciadores
+ */
+export function initializeStorage() {
+  FavoritesManager.init();
+  HeardManager.init();
+  HistoryManager.init();
+  BookmarksManager.init();
+  ThemeManager.init();
+}
+
+export default {
+  LocalStorage,
+  FavoritesManager,
+  HeardManager,
+  HistoryManager,
+  BookmarksManager,
+  ThemeManager,
+  initializeStorage
+};

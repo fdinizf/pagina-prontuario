@@ -1,0 +1,263 @@
+/* ============================================================================
+   layout.css - Layout geral, header, main
+   ============================================================================ */
+
+/* ============================================================================
+   HEADER
+   ============================================================================ */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  padding: 0.8rem 1rem;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  width: min(1200px, 100%);
+  margin: 0 auto;
+}
+
+.brand {
+  min-width: 220px;
+}
+
+.brand h1 {
+  margin: 0 0 0.18rem 0;
+  font-size: 1.45rem;
+}
+
+.tagline {
+  display: block;
+  color: var(--muted);
+  font-size: 0.77rem;
+  line-height: 1.25;
+  margin-top: 0.18rem;
+  max-width: 380px;
+}
+
+/* ============================================================================
+   TOOLBAR
+   ============================================================================ */
+
+.toolbar {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.toolbar input {
+  width: min(330px, 68vw);
+}
+
+.toolbar .round-btn {
+  width: 42px;
+  height: 42px;
+  min-height: 42px;
+}
+
+/* ============================================================================
+   MAIN
+   ============================================================================ */
+
+main {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 1rem;
+  min-height: calc(100vh - 100px);
+}
+
+/* ============================================================================
+   LAYOUT GRID
+   ============================================================================ */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 1rem;
+}
+
+.main-column {
+  min-width: 0;
+}
+
+.sidebar {
+  position: sticky;
+  top: 100px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+/* ============================================================================
+   PANELS
+   ============================================================================ */
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 18px #09050920;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.section-heading h2 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.section-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+/* ============================================================================
+   CONTAINERS
+   ============================================================================ */
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.container-sm {
+  max-width: 900px;
+}
+
+.container-lg {
+  max-width: 1400px;
+}
+
+/* ============================================================================
+   GRID GENÉRICA
+   ============================================================================ */
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.grid-4 {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+/* ============================================================================
+   FOOTER
+   ============================================================================ */
+
+footer {
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  padding: 2rem 1rem;
+  margin-top: 3rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* ============================================================================
+   RESPONSIVIDADE
+   ============================================================================ */
+
+@media (max-width: 850px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 250px;
+  }
+
+  .sidebar {
+    top: 90px;
+  }
+}
+
+@media (max-width: 650px) {
+  body {
+    padding-bottom: 100px;
+  }
+
+  .header-inner {
+    align-items: flex-start;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    max-height: none;
+  }
+
+  .tagline {
+    max-width: 290px;
+  }
+
+  main {
+    padding: 0.75rem;
+  }
+
+  .toolbar input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .btn:not(.round-btn) {
+    font-size: 0.88rem;
+    padding: 0.44rem 0.65rem;
+  }
+
+  .round-btn {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+  }
+}
+
+/* ============================================================================
+   PRINT
+   ============================================================================ */
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    padding: 0;
+  }
+
+  main {
+    min-height: auto;
+  }
+}

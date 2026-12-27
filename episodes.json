@@ -1,75 +1,2604 @@
 {
-  "version": 1,
-  "description": "Catálogo de metadados dos áudios. Os padrões são avaliados na ordem apresentada; episódios sem correspondência ficam em Outros.",
-  "modules": [
-    "HMEC (Emergências Clínicas)",
-    "TOCE (Clínica Cirúrgica e Trauma)",
-    "PMSUS (Atenção Primária e Ambulatório)",
-    "NCS",
-    "UTI",
-    "Outros"
-  ],
-  "rules": [
-    {"match":"^(HMEC\\.-\\.(BLS|ACLS))|farmacologia_da_parada|cuidados\\.pos-pcr|salvando\\.cerebro|obstrucao\\.de\\.vias","module":"HMEC (Emergências Clínicas)","submodule":"Parada Cardiorrespiratória"},
-    {"match":"sepse","module":"HMEC (Emergências Clínicas)","submodule":"Sepse"},
-    {"match":"^Diretriz Brasileira de SCA 2025 - pt [12]\\.m4a$","module":"HMEC (Emergências Clínicas)","submodule":"Cardiologia"},
-    {"match":"^IAM\\.","module":"HMEC (Emergências Clínicas)","submodule":"Cardiologia"},
-    {"match":"sindromes\\.hipertensivas\\.na\\.gestacao","module":"HMEC (Emergências Clínicas)","submodule":"Emergências Obstétricas (Síndromes Hipertensivas)"},
-    {"match":"intoxic|abordagem\\.geral\\.das\\.intoxic","module":"HMEC (Emergências Clínicas)","submodule":"Toxicologia (Intoxicações Exógenas)"},
-    {"match":"crise\\.convulsiva","module":"HMEC (Emergências Clínicas)","submodule":"Neurologia de Emergência"},
-    {"match":"^TOCE.*(abdome\\.(agudo|obstrutivo|isquemico)|volvo\\.sigmoide)","module":"TOCE (Clínica Cirúrgica e Trauma)","submodule":"Abdome Agudo (Geral, Obstrutivo e Vascular)"},
-    {"match":"^TOCE.*(apendicite|colecistite|diverticulite|pancreatite)","module":"TOCE (Clínica Cirúrgica e Trauma)","submodule":"Abdome Agudo Inflamatório (Apendicite, Colecistite, Diverticulite e Pancreatite)"},
-    {"match":"^TOCE.*hemorragia_digestiva","module":"TOCE (Clínica Cirúrgica e Trauma)","submodule":"Hemorragia Digestiva"},
-    {"match":"^TOCE.*hernia\\.inguinal","module":"TOCE (Clínica Cirúrgica e Trauma)","submodule":"Hérnias da Parede Abdominal"},
-    {"match":"^TOCE.*CA\\.(de\\.)?(esofago|estomago|colorretal)","module":"TOCE (Clínica Cirúrgica e Trauma)","submodule":"Oncologia Gastrointestinal"},
-    {"match":"^TOCE.*queimados|^xABCDE","module":"TOCE (Clínica Cirúrgica e Trauma)","submodule":"Trauma e Queimados"},
-    {"match":"armadilhas\\.fisiologicas","module":"TOCE (Clínica Cirúrgica e Trauma)","submodule":"Cirurgia Pediátrica"},
-    {"match":"^TOCE","module":"TOCE (Clínica Cirúrgica e Trauma)","submodule":"Abdome Agudo (Geral, Obstrutivo e Vascular)"},
-    {"match":"^PMSUS.*diretriz\\.brasileira","module":"PMSUS (Atenção Primária e Ambulatório)","submodule":"Hipertensão Arterial (Diretriz Brasileira 2025 / AHA 2026)"},
-    {"match":"^PMSUS.*(hipotire|nodulos\\.tire)","module":"PMSUS (Atenção Primária e Ambulatório)","submodule":"Endocrinologia Tireoidiana"},
-    {"match":"^PMSUS.*(crescimento|puberdade)","module":"PMSUS (Atenção Primária e Ambulatório)","submodule":"Crescimento e Desenvolvimento Infantil"},
-    {"match":"^Epilepsia\\.PCDT","module":"PMSUS (Atenção Primária e Ambulatório)","submodule":"Neurologia Ambulatorial"},
-    {"match":"^NCS\\.-\\.SP\\.1\\.1","module":"NCS","complex":"NCS complexo 1","submodule":"SP 1.1 – Arritmias e Fibrilação Atrial"},
-    {"match":"^NCS\\.-\\.SP\\.1\\.2","module":"NCS","complex":"NCS complexo 1","submodule":"SP 1.2 – Síndromes Coronarianas Agudas (IAM)"},
-    {"match":"^NCS\\.-\\.SP\\.1\\.3","module":"NCS","complex":"NCS complexo 1","submodule":"SP 1.3 – Emergências Hipertensivas"},
-    {"match":"^NCS\\.-\\.SP\\.1\\.4","module":"NCS","complex":"NCS complexo 1","submodule":"SP 1.4 – Síndromes Hipertensivas na Gestação e HELLP"},
-    {"match":"^NCS\\.-\\.SP\\.1\\.5","module":"NCS","complex":"NCS complexo 1","submodule":"SP 1.5 – Emergências Respiratórias e PCR em Pediatria"},
-    {"match":"^NCS\\.-\\.SP\\.2\\.2","module":"NCS","complex":"NCS complexo 2","submodule":"SP 2.2 – Síndrome de Cushing"},
-    {"match":"^NCS\\.-\\.(2\\.1|2\\.2)","module":"NCS","complex":"NCS complexo 2","submodule":"SP 2.1 e 2.2 – Diabetes Mellitus e Complicações Agudas"},
-    {"match":"^NCS\\.-\\.SP\\.2\\.3","module":"NCS","complex":"NCS complexo 2","submodule":"SP 2.3 – Síndrome Metabólica e Transtornos Alimentares"},
-    {"match":"^NCS\\.-\\.SP\\.2\\.4","module":"NCS","complex":"NCS complexo 2","submodule":"SP 2.4 – Síndrome dos Ovários Policísticos (SOP)"},
-    {"match":"^(NCS\\.-\\.)?SP\\.3\\.1","module":"NCS","complex":"NCS complexo 3","submodule":"SP 3.1 – Dermatologia Infecciosa (Herpes Zoster e Hanseníase)"},
-    {"match":"^(NCS\\.-\\.)?SP\\.3\\.2","module":"NCS","complex":"NCS complexo 3","submodule":"SP 3.2 – Doenças Exantemáticas na Infância"},
-    {"match":"^(NCS\\.-\\.)?SP\\.3\\.3","module":"NCS","complex":"NCS complexo 3","submodule":"Reumatologia (Lúpus Eritematoso Sistêmico)"},
-    {"match":"^(NCS\\.-\\.)?SP\\.3\\.4","module":"NCS","complex":"NCS complexo 3","submodule":"SP 3.4 – Psoríase"},
-    {"match":"^UTI\\.-\\.Trauma\\.e\\.multiplas\\.vitimas\\.m4a$","module":"UTI","submodule":"Trauma e múltiplas vítimas"},
-    {"match":"^UTI\\.-\\.Epilepsia\\.e\\.crises\\.convulsivas\\.m4a$","module":"UTI","submodule":"Epilepsia e crises convulsivas"},
-    {"match":"^UTI\\.-\\.IAM\\.e\\.AVC\\.m4a$","module":"UTI","submodule":"IAM e AVC"}
-  ],
-  "titles": {
-    "HMEC.-.Cuidados.pos-PCR.m4a": "Cuidados pós-PCR",
-    "HMEC.-.Salvando.cerebro.pos-PRC.m4a": "Salvando cérebro pós-PCR",
-    "TOCE.-.Adbome.obstrutivo.m4a": "Abdome obstrutivo",
-    "TOCE-.abdome.isquemico.m4a": "Abdome isquêmico",
-    "TOCE.-.Manejo.de.colecisite.aguda.m4a": "Manejo de colecistite aguda",
-    "TOCE.-.Sintomas.e.diagnostico.da.Pancreatite.aguda_.m4a": "Sintomas e diagnóstico da pancreatite aguda",
-    "PMSUS.-.Hipotireodismo.clinico.e.subclinico.-.Diagnostico.m4a": "Hipotireoidismo clínico e subclínico — diagnóstico",
-    "PMSUS.-.Hipotireodismo.-.manejo.m4a": "Hipotireoidismo — manejo",
-    "PMSUS.-.Nodulos.tireodeos.-.diagnostico.e.manejo.m4a": "Nódulos tireoidianos — diagnóstico e manejo",
-    "NCS.-.2.1.-.DM.1.e.2.-.tratamento.m4a": "Diabetes mellitus — tratamento",
-    "NCS.-.2.1.-.DM.1.m4a": "Diabetes mellitus — parte 1",
-    "NCS.-.2.1.-.DM.2.m4a": "Diabetes mellitus — parte 2",
-    "NCS.-.SP.2.3.-.Bulimina.nervosa.m4a": "Bulimia nervosa",
-    "NCS.-.SP.2.3.-.compulsao.alimentar.m4a": "Compulsão alimentar",
-    "NCS.-.SP.2.3.-.Sindrome.metabolica.m4a": "Síndrome metabólica",
-    "Epilepsia.PCDT.m4a": "Epilepsia — PCDT",
-    "SP 3.4 - Psoríase pt 1.m4a": "SP 3.4 – Psoríase — parte 1",
-    "SP 3.4 - Psoríase pt 2.m4a": "SP 3.4 – Psoríase — parte 2",
-    "SP 3.4 - Psoríase pt 3.m4a": "SP 3.4 – Psoríase — parte 3",
-    "Diretriz Brasileira de SCA 2025 - pt 1.m4a": "Diretriz Brasileira de SCA 2025 — parte 1",
-    "Diretriz Brasileira de SCA 2025 - pt 2.m4a": "Diretriz Brasileira de SCA 2025 — parte 2",
-    "UTI.-.Trauma.e.multiplas.vitimas.m4a": "Trauma e múltiplas vítimas",
-    "UTI.-.Epilepsia.e.crises.convulsivas.m4a": "Epilepsia e crises convulsivas",
-    "UTI.-.IAM.e.AVC.m4a": "IAM e AVC"
-  }
+  "version": 2,
+  "description": "Catálogo de episódios R.A.P.I.D.I.M com estrutura hierárquica de 3 níveis (Especialidade > Síndrome > Condição)",
+  "total_episodes": 113,
+  "specialties": [
+    {
+      "id": "UE",
+      "name": "URGÊNCIA E EMERGÊNCIA",
+      "order": 1,
+      "syndromes": [
+        {
+          "id": "ANESTESIOLOGIA",
+          "name": "ANESTESIOLOGIA",
+          "conditions": []
+        },
+        {
+          "id": "CARDIOLOGIA",
+          "name": "CARDIOLOGIA",
+          "conditions": [
+            {
+              "id": "PARADA_CARDIORRESPIRATORIA",
+              "name": "Parada Cardiorrespiratória",
+              "episodes": [
+                {
+                  "key": "HMEC.-.ACLS.AHA.2025.-.Parte.1.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "HMEC.-.ACLS.AHA.2025.-.Parte.2.-.Arritimias.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "HMEC.-.BLS.AHA.2025.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "HMEC.-.Cuidados.pos-PCR.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "HMEC.-.Farmacologia_da_parada_cardiaca_no_ACLS_2025.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "HMEC.-.Salvando.cerebro.pos-PRC.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "NCS.-.SP.1.5.-.PALS.e.PBLS.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            },
+            {
+              "id": "SINDROMES_CORONARIANAS_AGUDAS",
+              "name": "Síndromes Coronarianas Agudas",
+              "episodes": [
+                {
+                  "key": "NCS.-.SP.1.2.-.Condutas_e_armadilhas_no_IAM_sem_supra.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "NCS.-.SP.1.2.-.IAM.-.ECG.e.paredes.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "NCS.-.SP.1.2.-.Manejo_do_infarto_com_supra_de_ST.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "NCS.-.SP.1.2.-.Tratamento.inicial.de.SCA.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CIRURGIA",
+          "name": "CIRURGIA",
+          "conditions": [
+            {
+              "id": "TRAUMA_E_QUEIMADOS",
+              "name": "Trauma e Queimados",
+              "episodes": [
+                {
+                  "key": "TOCE.-.Queimados.-.pt.1.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "TOCE.-.Queimados.-.pt.2.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "TOCE.-.Queimados.-.pt.3.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "TOCE.-.Queimados.-.pt.4.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "xABCDE.e.os.choques.do.trauma.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CLINICA_GERAL",
+          "name": "CLÍNICA GERAL",
+          "conditions": [
+            {
+              "id": "SEPSE",
+              "name": "Sepse",
+              "episodes": [
+                {
+                  "key": "HMEC.-.Sepse.-.pt.1.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "HMEC.-.Sepse.-.pt.2.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            },
+            {
+              "id": "EMERGENCIAS_HIPERTENSIVAS",
+              "name": "Emergências Hipertensivas",
+              "episodes": [
+                {
+                  "key": "NCS.-.SP.1.3.-.Manejo_da_encefalopatia_hipertensiva_na_emergencia.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CUIDADOS_PALIATIVOS",
+          "name": "CUIDADOS PALIATIVOS",
+          "conditions": []
+        },
+        {
+          "id": "DERMATOLOGIA",
+          "name": "DERMATOLOGIA",
+          "conditions": []
+        },
+        {
+          "id": "ENDOCRINOLOGIA",
+          "name": "ENDOCRINOLOGIA",
+          "conditions": [
+            {
+              "id": "COMPLICACOES_AGUDAS_DIABETES",
+              "name": "Complicações Agudas do Diabetes",
+              "episodes": [
+                {
+                  "key": "NCS.-.2.2.-.Cetoacidose.e.EHH.-.parte.1.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "NCS.-.2.2.-.Cetoacidose.e.EHH.-.parte.2.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GASTROENTEROLOGIA",
+          "name": "GASTROENTEROLOGIA",
+          "conditions": [
+            {
+              "id": "ABDOME_AGUDO",
+              "name": "Abdome Agudo",
+              "episodes": [
+                {
+                  "key": "TOCE.-.abdome.agudo.parte.1.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "TOCE.-.abdome.agudo.parte.2.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            },
+            {
+              "id": "APENDICITE_AGUDA",
+              "name": "Apendicite aguda",
+              "episodes": [
+                {
+                  "key": "TOCE.-.Apendicite_aguda_no_pronto-socorro.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            },
+            {
+              "id": "ABDOME_ISQUEMICO",
+              "name": "Abdome Isquêmico",
+              "episodes": [
+                {
+                  "key": "TOCE-.abdome.isquemico.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            },
+            {
+              "id": "ABDOME_OBSTRUTIVO",
+              "name": "Abdome Obstrutivo",
+              "episodes": [
+                {
+                  "key": "TOCE.-.Adbome.obstrutivo.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "TOCE.-.Volvo.sigmoide.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            },
+            {
+              "id": "HEMORRAGIA_DIGESTIVA",
+              "name": "Hemorragia Digestiva",
+              "episodes": [
+                {
+                  "key": "TOCE.-.Hemorragia_digestiva_baixa_na_emergencia.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "TOCE.-.Manejo_da_Hemorragia_Digestiva_Alta_na_Emergencia.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GERIATRIA",
+          "name": "GERIATRIA",
+          "conditions": []
+        },
+        {
+          "id": "GINECOLOGIA",
+          "name": "GINECOLOGIA",
+          "conditions": []
+        },
+        {
+          "id": "HEMATOLOGIA",
+          "name": "HEMATOLOGIA",
+          "conditions": []
+        },
+        {
+          "id": "HEPATOLOGIA",
+          "name": "HEPATOLOGIA",
+          "conditions": []
+        },
+        {
+          "id": "IMUNOLOGIA",
+          "name": "IMUNOLOGIA",
+          "conditions": []
+        },
+        {
+          "id": "INFECTOLOGIA",
+          "name": "INFECTOLOGIA",
+          "conditions": []
+        },
+        {
+          "id": "MEDICINA_INTENSIVA",
+          "name": "MEDICINA INTENSIVA",
+          "conditions": []
+        },
+        {
+          "id": "NEFROLOGIA",
+          "name": "NEFROLOGIA",
+          "conditions": []
+        },
+        {
+          "id": "NEUROLOGIA",
+          "name": "NEUROLOGIA",
+          "conditions": [
+            {
+              "id": "CRISES_CONVULSIVAS",
+              "name": "Convulsões e Crises Convulsivas",
+              "episodes": [
+                {
+                  "key": "Crise.convulsiva.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OBSTETRICIA",
+          "name": "OBSTETRÍCIA",
+          "conditions": [
+            {
+              "id": "SINDROMES_HIPERTENSIVAS_GESTACAO",
+              "name": "Síndromes Hipertensivas na Gestação",
+              "episodes": [
+                {
+                  "key": "HMEC.-.Sindromes.hipertensivas.na.gestacao.-.pt.4.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "HMEC.-.Sindromes.hipertensivas.na.gestacao.-.pt.5.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "HMEC.-.Sindromes.hipertensivas.na.gestacao.-.pt.6.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "NCS.-.SP.1.4.-.Sindrome_HELLP_e_a_falsa_dor_epigastrica.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OFTALMOLOGIA",
+          "name": "OFTALMOLOGIA",
+          "conditions": []
+        },
+        {
+          "id": "ONCOLOGIA",
+          "name": "ONCOLOGIA",
+          "conditions": []
+        },
+        {
+          "id": "ORTOPEDIA",
+          "name": "ORTOPEDIA",
+          "conditions": []
+        },
+        {
+          "id": "OTORRINOLARINGOLOGIA",
+          "name": "OTORRINOLARINGOLOGIA",
+          "conditions": []
+        },
+        {
+          "id": "PEDIATRIA",
+          "name": "PEDIATRIA",
+          "conditions": [
+            {
+              "id": "EMERGENCIAS_RESPIRATORIAS",
+              "name": "Emergências Respiratórias",
+              "episodes": [
+                {
+                  "key": "Obstrucao.de.vias.aereas.na.pediatria.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "NCS.-.SP.1.5.-.Bronquiolite.em.crianca.pt.1.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "NCS.-.SP.1.5.-.Bronquiolite.em.crianca.pt.2.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "NCS.-.SP.1.5.-.Bronquiolite.em.crianca.pt.3.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "NCS.-.SP.1.5.-.reconhecendo.deterioracao.pediatrica.aguda.e.manejo.inicial.das.vias.aereas.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PNEUMOLOGIA",
+          "name": "PNEUMOLOGIA",
+          "conditions": []
+        },
+        {
+          "id": "PREVENTIVA",
+          "name": "PREVENTIVA",
+          "conditions": []
+        },
+        {
+          "id": "PSIQUIATRIA",
+          "name": "PSIQUIATRIA",
+          "conditions": []
+        },
+        {
+          "id": "REUMATOLOGIA",
+          "name": "REUMATOLOGIA",
+          "conditions": []
+        },
+        {
+          "id": "TOXICOLOGIA",
+          "name": "TOXICOLOGIA",
+          "conditions": [
+            {
+              "id": "INTOXICACOES_EXOGENAS",
+              "name": "Intoxicações Exógenas",
+              "episodes": [
+                {
+                  "key": "Abordagem.geral.das.intoxicacoes.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "Intoxicacao.-.alcoois.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "Intoxicacao.-.CO.e.cianeto.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "Intoxicacao.-.Opioides.Paracetamol.Antidepressivos.Triciclicos.Benzodiazepinicos.e.Antiarritmicos.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "Intoxicacao.-.Simpaticomimeticos.Anticolinergicos.e.a.Tempestade.Colinergica.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "UTI",
+          "name": "UTI",
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "id": "CARDIOLOGIA",
+      "name": "CARDIOLOGIA",
+      "order": 2,
+      "syndromes": [
+        {
+          "id": "ARRITMIAS",
+          "name": "Arritmias",
+          "conditions": [
+            {
+              "id": "ARRITMIAS",
+              "name": "Arritmias",
+              "episodes": [
+                {
+                  "key": "NCS.-.SP.1.1.-.Abordagem.das.arritmias.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            },
+            {
+              "id": "FIBRILACAO_ATRIAL",
+              "name": "Fibrilação Atrial",
+              "episodes": [
+                {
+                  "key": "NCS.-.SP.1.1.-.FA.parte.1.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SINDROMES_CORONARIANAS_AGUDAS",
+          "name": "Síndromes Coronarianas Agudas",
+          "conditions": [
+            {
+              "id": "DIRETRIZES_IAM",
+              "name": "Diretrizes e Consensos sobre IAM",
+              "episodes": [
+                {
+                  "key": "Diretriz.Brasileira.de.SCA.2025.-.pt.1.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "Diretriz.Brasileira.de.SCA.2025.-.pt.2.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "IAM.conceito.e.classificacao.-.5.Consenso.ESC.IAM.2026.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "IAM.ECG.laboratorio.e.imagem.-.5.Consenso.ESC.IAM.2026.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CIRURGIA",
+      "name": "CIRURGIA",
+      "order": 3,
+      "syndromes": [
+        {
+          "id": "HERNIAS",
+          "name": "Hérnias",
+          "conditions": [
+            {
+              "id": "HERNIA_INGUINAL",
+              "name": "Hérnia Inguinal",
+              "episodes": [
+                {
+                  "key": "TOCE.-.Hernia.inguinal.-.atualizacoes.2023.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "TOCE.-.Hernia.inguinal.pt.1.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "TOCE.-.Hernia.inguinal.pt.2.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ONCOLOGIA_GASTROINTESTINAL",
+          "name": "Oncologia Gastrointestinal",
+          "conditions": [
+            {
+              "id": "CANCER_ESOFAGO",
+              "name": "Câncer de Esôfago",
+              "episodes": [
+                {
+                  "key": "TOCE.-.CA.de.esofago.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            },
+            {
+              "id": "CANCER_ESTOMAGO",
+              "name": "Câncer de Estômago",
+              "episodes": [
+                {
+                  "key": "TOCE.-.CA.de.Estomago.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            },
+            {
+              "id": "CANCER_COLORRETAL",
+              "name": "Câncer Colorretal",
+              "episodes": [
+                {
+                  "key": "TOCE.-.CA.colorretal.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CIRURGIA_PEDIATRICA",
+          "name": "Cirurgia Pediátrica",
+          "conditions": [
+            {
+              "id": "ARMADILHAS_FISIOLOGICAS",
+              "name": "Armadilhas Fisiológicas da Cirurgia Neonatal",
+              "episodes": [
+                {
+                  "key": "As_Armadilhas_Fisiologicas_da_Cirurgia_Neonatal.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MEDICINA_INTENSIVA",
+      "name": "MEDICINA INTENSIVA",
+      "order": 4,
+      "syndromes": [
+        {
+          "id": "SUPORTE_INTENSIVO",
+          "name": "Suporte Intensivo",
+          "conditions": [
+            {
+              "id": "VENTILACAO_MECANICA",
+              "name": "Ventilação Mecânica",
+              "episodes": []
+            },
+            {
+              "id": "HEMODINAMICA",
+              "name": "Hemodinâmica",
+              "episodes": []
+            },
+            {
+              "id": "SEDACAO_ANALGESIA",
+              "name": "Sedação e Analgesia",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "INSUFICIENCIA_ORGANICA",
+          "name": "Insuficiência Orgânica",
+          "conditions": [
+            {
+              "id": "RESPIRATORIA",
+              "name": "Respiratória",
+              "episodes": []
+            },
+            {
+              "id": "CIRCULATORIA",
+              "name": "Circulatória",
+              "episodes": []
+            },
+            {
+              "id": "RENAL",
+              "name": "Renal",
+              "episodes": []
+            },
+            {
+              "id": "NEUROLOGICA",
+              "name": "Neurológica",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "CUIDADOS_PACIENTE_CRITICO",
+          "name": "Cuidados do Paciente Crítico",
+          "conditions": [
+            {
+              "id": "MONITORIZACAO",
+              "name": "Monitorização",
+              "episodes": []
+            },
+            {
+              "id": "NUTRICAO",
+              "name": "Nutrição",
+              "episodes": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ENDOCRINOLOGIA",
+      "name": "ENDOCRINOLOGIA",
+      "order": 5,
+      "syndromes": [
+        {
+          "id": "DIABETES_MELLITUS",
+          "name": "Diabetes Mellitus",
+          "conditions": [
+            {
+              "id": "DM_TIPO_1",
+              "name": "Diabetes Mellitus Tipo 1",
+              "episodes": [
+                {
+                  "key": "NCS.-.2.1.-.DM.1.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            },
+            {
+              "id": "DM_TIPO_2",
+              "name": "Diabetes Mellitus Tipo 2",
+              "episodes": [
+                {
+                  "key": "NCS.-.2.1.-.DM.2.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            },
+            {
+              "id": "TRATAMENTO_DM",
+              "name": "Tratamento do Diabetes Mellitus",
+              "episodes": [
+                {
+                  "key": "NCS.-.2.1.-.DM.1.e.2.-.tratamento.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DOENCAS_ADRENAIS",
+          "name": "Doenças Adrenais",
+          "conditions": [
+            {
+              "id": "SINDROME_CUSHING",
+              "name": "Síndrome de Cushing",
+              "episodes": [
+                {
+                  "key": "NCS.-.SP.2.2.-.S.Cushing.-.pt.1.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "NCS.-.SP.2.2.-.S.Cushing.-.pt.2.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "NCS.-.SP.2.2.-.S.Cushing.-.pt.3.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "NCS.-.SP.2.2.-.S.Cushing.-.pt.4.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TIREOIDOPATIAS",
+          "name": "Tireoidopatias",
+          "conditions": [
+            {
+              "id": "HIPOTIREOIDISMO",
+              "name": "Hipotireoidismo",
+              "episodes": [
+                {
+                  "key": "PMSUS.-.Hipotireodismo.clinico.e.subclinico.-.Diagnostico.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "PMSUS.-.Hipotireodismo.-.manejo.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            },
+            {
+              "id": "NODULOS_TIREOIDIANOS",
+              "name": "Nódulos Tireoidianos",
+              "episodes": [
+                {
+                  "key": "PMSUS.-.Nodulos.tireodeos.-.diagnostico.e.manejo.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SINDROME_METABOLICA",
+          "name": "Síndrome Metabólica",
+          "conditions": [
+            {
+              "id": "SINDROME_METABOLICA",
+              "name": "Síndrome Metabólica",
+              "episodes": [
+                {
+                  "key": "NCS.-.SP.2.3.-.Sindrome.metabolica.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OBSTETRICIA",
+      "name": "OBSTETRÍCIA",
+      "order": 6,
+      "syndromes": [
+        {
+          "id": "SINDROMES_HIPERTENSIVAS_GESTACAO",
+          "name": "Síndromes Hipertensivas na Gestação",
+          "conditions": [
+            {
+              "id": "PRE_ECLAMPSIA_ECLAMPSIA",
+              "name": "Pré-eclâmpsia e Eclâmpsia",
+              "episodes": [
+                {
+                  "key": "HMEC.-.Sindromes.hipertensivas.na.gestacao.-.pt.1.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "HMEC.-.Sindromes.hipertensivas.na.gestacao.-.pt.2.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "HMEC.-.Sindromes.hipertensivas.na.gestacao.-.pt.3.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            },
+            {
+              "id": "ASPECTOS_CLINICOS",
+              "name": "Aspectos Clínicos Específicos",
+              "episodes": [
+                {
+                  "key": "NCS.-.SP.1.4.-.Diagnostico_das_sindromes_hipertensivas_na_gestacao.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "NCS.-.SP.1.4.-.Fisiopatologia_e_diagnostico_da_pre-eclampsia.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PEDIATRIA",
+      "name": "PEDIATRIA",
+      "order": 7,
+      "syndromes": [
+        {
+          "id": "CRESCIMENTO_DESENVOLVIMENTO",
+          "name": "Crescimento e Desenvolvimento",
+          "conditions": [
+            {
+              "id": "CRESCIMENTO_INFANTIL",
+              "name": "Crescimento Infantil",
+              "episodes": [
+                {
+                  "key": "PMSUS.-.Crescimento.infantil.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PUBERDADE",
+          "name": "Puberdade",
+          "conditions": [
+            {
+              "id": "PUBERDADE_PRECOCE",
+              "name": "Puberdade Precoce",
+              "episodes": [
+                {
+                  "key": "PMSUS.-.Puberdade.precoce.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            },
+            {
+              "id": "PUBERDADE_TARDIA",
+              "name": "Puberdade Tardia",
+              "episodes": [
+                {
+                  "key": "PMSUS.-.puberdade.tardia.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DOENCAS_EXANTEMATICAS",
+          "name": "Doenças Exantemáticas",
+          "conditions": [
+            {
+              "id": "DOENCAS_EXANTEMATICAS_INFANCIA",
+              "name": "Doenças Exantemáticas da Infância",
+              "episodes": [
+                {
+                  "key": "SP.3.2.-.Doencas.exantematicas.da.infancia.pt.1.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "SP.3.2.-.Doencas.exantematicas.da.infancia.pt.2.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "SP.3.2.-.Doencas.exantematicas.da.infancia.pt.3.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "SP.3.2.-.Doencas.exantematicas.da.infancia.pt.4.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DOENCAS_AUTOIMUNES_INFANCIA",
+          "name": "Doenças Auto-Imunes da Infância",
+          "conditions": [
+            {
+              "id": "LES_PEDIATRICO",
+              "name": "Lúpus Eritematoso Sistêmico",
+              "episodes": [
+                {
+                  "key": "SP.3.3.-.LES.pt.4.m4a",
+                  "title": "LES pediátrico - Acompanhamento até a vida adulta",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DERMATOLOGIA",
+      "name": "DERMATOLOGIA",
+      "order": 8,
+      "syndromes": [
+        {
+          "id": "INFECCOES_DERMATOLOGICAS",
+          "name": "Infecções Dermatológicas",
+          "conditions": [
+            {
+              "id": "HERPES_ZOSTER",
+              "name": "Herpes Zoster",
+              "episodes": [
+                {
+                  "key": "SP.3.1.-.Fisiopatolgia.da.herpes.zoster.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "SP.3.1.-.Manejo.da.herpes.zoster.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            },
+            {
+              "id": "HANSENIASE",
+              "name": "Hanseníase",
+              "episodes": [
+                {
+                  "key": "SP.3.1.-.Hanseniase.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DOENCAS_IMUNOMEDIADAS",
+          "name": "Doenças Imuno-mediadas",
+          "conditions": [
+            {
+              "id": "PSORIASE",
+              "name": "Psoríase",
+              "episodes": [
+                {
+                  "key": "SP.3.4.-.Psoriase.pt.1.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "SP.3.4.-.Psoriase.pt.2.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "SP.3.4.-.Psoriase.pt.3.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PSIQUIATRIA",
+      "name": "PSIQUIATRIA",
+      "order": 9,
+      "syndromes": [
+        {
+          "id": "TRANSTORNOS_HUMOR",
+          "name": "Transtornos do Humor",
+          "conditions": [
+            {
+              "id": "DEPRESSAO",
+              "name": "Depressão",
+              "episodes": []
+            },
+            {
+              "id": "TRANSTORNO_BIPOLAR",
+              "name": "Transtorno Bipolar",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "TRANSTORNOS_ANSIEDADE",
+          "name": "Transtornos de Ansiedade",
+          "conditions": [
+            {
+              "id": "TAG",
+              "name": "Transtorno de Ansiedade Generalizada",
+              "episodes": []
+            },
+            {
+              "id": "PANICO",
+              "name": "Pânico",
+              "episodes": []
+            },
+            {
+              "id": "FOBIAS",
+              "name": "Fobias",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "TRANSTORNOS_ALIMENTARES",
+          "name": "Transtornos Alimentares",
+          "conditions": [
+            {
+              "id": "ANOREXIA_NERVOSA",
+              "name": "Anorexia Nervosa",
+              "episodes": [
+                {
+                  "key": "NCS.-.SP.2.3.-.Anorexia.nervosa.pt.1.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "NCS.-.SP.2.3.-.Anorexia.nervosa.pt.2.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "NCS.-.SP.2.3.-.Anorexia.nervosa.pt.3.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            },
+            {
+              "id": "BULIMIA_NERVOSA",
+              "name": "Bulimia Nervosa",
+              "episodes": [
+                {
+                  "key": "NCS.-.SP.2.3.-.Bulimina.nervosa.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            },
+            {
+              "id": "COMPULSAO_ALIMENTAR",
+              "name": "Compulsão Alimentar",
+              "episodes": [
+                {
+                  "key": "NCS.-.SP.2.3.-.compulsao.alimentar.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TRANSTORNOS_PSICOTICOS",
+          "name": "Transtornos Psicóticos",
+          "conditions": [
+            {
+              "id": "ESQUIZOFRENIA",
+              "name": "Esquizofrenia",
+              "episodes": []
+            },
+            {
+              "id": "TRANSTORNO_DELIRANTE",
+              "name": "Transtorno Delirante",
+              "episodes": []
+            },
+            {
+              "id": "PSICOSE_BREVE",
+              "name": "Transtorno Psicótico Breve",
+              "episodes": []
+            },
+            {
+              "id": "ESQUIZOAFETIVO",
+              "name": "Transtorno Esquizoafetivo",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "TRANSTORNOS_NEURODESENVOLVIMENTO",
+          "name": "Transtornos do Neurodesenvolvimento",
+          "conditions": [
+            {
+              "id": "AUTISMO",
+              "name": "Autismo",
+              "episodes": []
+            },
+            {
+              "id": "TDAH",
+              "name": "TDAH",
+              "episodes": []
+            },
+            {
+              "id": "DEFICIENCIA_INTELECTUAL",
+              "name": "Deficiência Intelectual",
+              "episodes": []
+            },
+            {
+              "id": "TRANST_APRENDIZAGEM",
+              "name": "Transtornos Específicos da Aprendizagem",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "TRANSTORNOS_PERSONALIDADE",
+          "name": "Transtornos da Personalidade",
+          "conditions": [
+            {
+              "id": "BORDERLINE",
+              "name": "Borderline",
+              "episodes": []
+            },
+            {
+              "id": "ANTISSOCIAL",
+              "name": "Antissocial",
+              "episodes": []
+            },
+            {
+              "id": "NARCISICA",
+              "name": "Narcísica",
+              "episodes": []
+            },
+            {
+              "id": "DEPENDENTE",
+              "name": "Dependente",
+              "episodes": []
+            },
+            {
+              "id": "EVASIVA",
+              "name": "Evasiva",
+              "episodes": []
+            },
+            {
+              "id": "OBSESSIVO_COMPULSIVA",
+              "name": "Obsessivo-compulsiva",
+              "episodes": []
+            },
+            {
+              "id": "ESQUIZOTIPICA",
+              "name": "Esquizotípica",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "USO_SUBSTANCIAS",
+          "name": "Transtornos por Uso de Substâncias",
+          "conditions": [
+            {
+              "id": "ALCOOL",
+              "name": "Álcool",
+              "episodes": []
+            },
+            {
+              "id": "TABACO",
+              "name": "Tabaco",
+              "episodes": []
+            },
+            {
+              "id": "CANNABIS",
+              "name": "Cannabis",
+              "episodes": []
+            },
+            {
+              "id": "COCAINA",
+              "name": "Cocaína",
+              "episodes": []
+            },
+            {
+              "id": "OPIOIDES",
+              "name": "Opioides",
+              "episodes": []
+            },
+            {
+              "id": "SEDATIVOS_HIPNOTICOS",
+              "name": "Sedativos / Hipnóticos",
+              "episodes": []
+            },
+            {
+              "id": "OUTRAS_SUBSTANCIAS",
+              "name": "Outras Substâncias",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "TOC_RELACIONADOS",
+          "name": "Transtornos Obsessivo-Compulsivos e Relacionados",
+          "conditions": [
+            {
+              "id": "TOC",
+              "name": "TOC",
+              "episodes": []
+            },
+            {
+              "id": "TRANSTORNO_DISMORFICO",
+              "name": "Transtorno Dismórfico Corporal",
+              "episodes": []
+            },
+            {
+              "id": "TRICOTILOMANIA",
+              "name": "Tricotilomania",
+              "episodes": []
+            },
+            {
+              "id": "ESCORIACAO",
+              "name": "Escoriação",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "TRAUMATICOS_DISSOCIATIVOS",
+          "name": "Transtornos Traumáticos e Dissociativos",
+          "conditions": [
+            {
+              "id": "TEPT",
+              "name": "TEPT",
+              "episodes": []
+            },
+            {
+              "id": "ESTRESSE_AGUDO",
+              "name": "Transtorno de Estresse Agudo",
+              "episodes": []
+            },
+            {
+              "id": "DISSOCIACAO",
+              "name": "Dissociação",
+              "episodes": []
+            },
+            {
+              "id": "AMNESIA_DISSOCIATIVA",
+              "name": "Amnésia Dissociativa",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "SOMATICOS_FUNCIONAIS",
+          "name": "Transtornos Somáticos e Funcionais",
+          "conditions": [
+            {
+              "id": "SINTOMAS_SOMATICOS",
+              "name": "Transtorno de Sintomas Somáticos",
+              "episodes": []
+            },
+            {
+              "id": "ANSIEDADE_DOENCA",
+              "name": "Transtorno de Ansiedade de Doença",
+              "episodes": []
+            },
+            {
+              "id": "CONVERSAO",
+              "name": "Conversão / Sintomas Neurológicos Funcionais",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "SONO",
+          "name": "Transtornos do Sono",
+          "conditions": [
+            {
+              "id": "INSONIA",
+              "name": "Insônia",
+              "episodes": []
+            },
+            {
+              "id": "HIPERSONIA",
+              "name": "Hipersonia",
+              "episodes": []
+            },
+            {
+              "id": "RITMO_CIRCADIANO",
+              "name": "Transtornos do Ritmo Circadiano",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "INFANCIA_ADOLESCENCIA",
+          "name": "Transtornos do Comportamento na Infância e Adolescência",
+          "conditions": [
+            {
+              "id": "CONDUTA",
+              "name": "Transtorno de Conduta",
+              "episodes": []
+            },
+            {
+              "id": "OPOSITOR_DESAFIANTE",
+              "name": "Transtorno Opositor Desafiante",
+              "episodes": []
+            },
+            {
+              "id": "ENURESE",
+              "name": "Enurese",
+              "episodes": []
+            },
+            {
+              "id": "ENCOPRESE",
+              "name": "Encoprese",
+              "episodes": []
+            },
+            {
+              "id": "TIQUES",
+              "name": "Tiques",
+              "episodes": []
+            },
+            {
+              "id": "SELETIVIDADE_ALIMENTAR",
+              "name": "Seletividade Alimentar",
+              "episodes": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REUMATOLOGIA",
+      "name": "REUMATOLOGIA",
+      "order": 10,
+      "syndromes": [
+        {
+          "id": "DOENCAS_AUTOIMUNES_SISTEMICAS",
+          "name": "Doenças Autoimunes Sistêmicas",
+          "conditions": [
+            {
+              "id": "TECIDO_CONJUNTIVO",
+              "name": "Doenças do Tecido Conjuntivo",
+              "episodes": [
+                {
+                  "key": "SP.3.3.-.LES.pt.1.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "SP.3.3.-.LES.pt.2.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "SP.3.3.-.LES.pt.3.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            },
+            {
+              "id": "VASCULITES",
+              "name": "Vasculites",
+              "episodes": []
+            },
+            {
+              "id": "MIOSITES",
+              "name": "Miosites Inflamatórias",
+              "episodes": []
+            },
+            {
+              "id": "OUTRAS_AUTOIMUNES",
+              "name": "Outras Doenças Autoimunes Sistêmicas",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "DOENCAS_INFLAMATORIAS_ARTICULARES",
+          "name": "Doenças Inflamatórias Articulares",
+          "conditions": [
+            {
+              "id": "ARTRITE_REUMATOIDE",
+              "name": "Artrite Reumatoide",
+              "episodes": []
+            },
+            {
+              "id": "ESPONDILOARTRITES",
+              "name": "Espondiloartrites",
+              "episodes": []
+            },
+            {
+              "id": "ARTRITE_PSORIASICA",
+              "name": "Artrite Psoriásica",
+              "episodes": []
+            },
+            {
+              "id": "ESPONDILITE_ANQUILOSANTE",
+              "name": "Espondilite Anquilosante",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "DOENCAS_METABOLICAS_DEGENERATIVAS",
+          "name": "Doenças Metabólicas e Degenerativas",
+          "conditions": [
+            {
+              "id": "OSTEOARTROSE",
+              "name": "Osteoartrose",
+              "episodes": []
+            },
+            {
+              "id": "OSTEOPOROSE",
+              "name": "Osteoporose",
+              "episodes": []
+            },
+            {
+              "id": "GOTA",
+              "name": "Gota",
+              "episodes": []
+            },
+            {
+              "id": "CONDROCALCINOSE",
+              "name": "Condrocalcinose",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "DOR_MUSCULOESQUELETICA",
+          "name": "Dor Musculoesquelética Difusa",
+          "conditions": [
+            {
+              "id": "FIBROMIALGIA",
+              "name": "Fibromialgia",
+              "episodes": []
+            },
+            {
+              "id": "SINDROMES_DOLOROSAS",
+              "name": "Síndromes Dolorosas Crônicas",
+              "episodes": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CLINICA_GERAL",
+      "name": "CLÍNICA GERAL",
+      "order": 11,
+      "syndromes": [
+        {
+          "id": "HIPERTENSAO_ARTERIAL",
+          "name": "Hipertensão Arterial",
+          "conditions": [
+            {
+              "id": "HIPERTENSAO_ARTERIAL",
+              "name": "Hipertensão Arterial",
+              "episodes": [
+                {
+                  "key": "PMSUS.-.Diretriz.Brasileira.2025.e.AHA.2026.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GINECOLOGIA",
+      "name": "GINECOLOGIA",
+      "order": 12,
+      "syndromes": [
+        {
+          "id": "SOMP",
+          "name": "Síndrome Ovariana Metabólica Poliendócrina (SOMP)",
+          "conditions": [
+            {
+              "id": "SOMP",
+              "name": "Síndrome Ovariana Metabólica Poliendócrina (SOMP)",
+              "episodes": [
+                {
+                  "key": "NCS.-.SP.2.4.-.SOMP.pt.1.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "NCS.-.SP.2.4.-.SOMP.pt.2.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "NCS.-.SP.2.4.-.SOMP.pt.3.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "NCS.-.SP.2.4.-.SOMP.pt.4.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NEUROLOGIA",
+      "name": "NEUROLOGIA",
+      "order": 13,
+      "syndromes": [
+        {
+          "id": "EPILEPSIA",
+          "name": "Epilepsia",
+          "conditions": [
+            {
+              "id": "EPILEPSIA",
+              "name": "Epilepsia",
+              "episodes": [
+                {
+                  "key": "Epilepsia.PCDT.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ONCOLOGIA",
+      "name": "ONCOLOGIA",
+      "order": 14,
+      "syndromes": [
+        {
+          "id": "NEOPLASIAS",
+          "name": "Neoplasias",
+          "conditions": [
+            {
+              "id": "TUMORES_SOLIDOS",
+              "name": "Tumores Sólidos",
+              "episodes": []
+            },
+            {
+              "id": "NEOPLASIAS_HEMATOLOGICAS",
+              "name": "Neoplasias Hematológicas",
+              "episodes": []
+            },
+            {
+              "id": "METASTASES",
+              "name": "Metástases",
+              "episodes": []
+            },
+            {
+              "id": "SINDROMES_PARANEOPLASICAS",
+              "name": "Síndromes Paraneoplásicas",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "ONCOLOGIA_CLINICA",
+          "name": "Oncologia Clínica",
+          "conditions": [
+            {
+              "id": "DIAGNOSTICO",
+              "name": "Diagnóstico",
+              "episodes": []
+            },
+            {
+              "id": "ESTADIAMENTO",
+              "name": "Estadiamento",
+              "episodes": []
+            },
+            {
+              "id": "TRATAMENTO_SISTEMICO",
+              "name": "Tratamento Sistêmico",
+              "episodes": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ANESTESIOLOGIA",
+      "name": "ANESTESIOLOGIA",
+      "order": 15,
+      "syndromes": []
+    },
+    {
+      "id": "CUIDADOS_PALIATIVOS",
+      "name": "CUIDADOS PALIATIVOS",
+      "order": 16,
+      "syndromes": []
+    },
+    {
+      "id": "GERIATRIA",
+      "name": "GERIATRIA",
+      "order": 17,
+      "syndromes": [
+        {
+          "id": "SINDROMES_GERIATRICAS",
+          "name": "Síndromes Geriátricas",
+          "conditions": [
+            {
+              "id": "QUEDAS",
+              "name": "Quedas",
+              "episodes": []
+            },
+            {
+              "id": "DELIRIUM",
+              "name": "Delirium",
+              "episodes": []
+            },
+            {
+              "id": "DEMENCIA",
+              "name": "Demência",
+              "episodes": []
+            },
+            {
+              "id": "FRAGILIDADE",
+              "name": "Fragilidade",
+              "episodes": []
+            },
+            {
+              "id": "POLIFARMACIA",
+              "name": "Polifarmácia",
+              "episodes": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HEMATOLOGIA",
+      "name": "HEMATOLOGIA",
+      "order": 18,
+      "syndromes": [
+        {
+          "id": "HEMATOLOGIA_CLINICA",
+          "name": "Hematologia Clínica",
+          "conditions": [
+            {
+              "id": "ANEMIAS",
+              "name": "Anemias",
+              "episodes": []
+            },
+            {
+              "id": "COAGULOPATIAS",
+              "name": "Coagulopatias",
+              "episodes": []
+            },
+            {
+              "id": "TROMBOSES",
+              "name": "Tromboses",
+              "episodes": []
+            },
+            {
+              "id": "HEMOGLOBINOPATIAS",
+              "name": "Hemoglobinopatias",
+              "episodes": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HEPATOLOGIA",
+      "name": "HEPATOLOGIA",
+      "order": 19,
+      "syndromes": [
+        {
+          "id": "DOENCAS_HEPATICAS",
+          "name": "Doenças Hepáticas",
+          "conditions": [
+            {
+              "id": "HEPATITES",
+              "name": "Hepatites",
+              "episodes": []
+            },
+            {
+              "id": "CIRROSE",
+              "name": "Cirrose",
+              "episodes": []
+            },
+            {
+              "id": "INSUFICIENCIA_HEPATICA",
+              "name": "Insuficiência Hepática",
+              "episodes": []
+            },
+            {
+              "id": "COLESTASE",
+              "name": "Colestase",
+              "episodes": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IMUNOLOGIA",
+      "name": "IMUNOLOGIA",
+      "order": 20,
+      "syndromes": [
+        {
+          "id": "DOENCAS_AUTOIMUNES",
+          "name": "Doenças Autoimunes",
+          "conditions": [
+            {
+              "id": "AUTOIMUNIDADE_SISTEMICA",
+              "name": "Autoimunidade Sistêmica",
+              "episodes": []
+            },
+            {
+              "id": "AUTOIMUNIDADE_ORGAO_ESPECIFICA",
+              "name": "Autoimunidade Órgão-Específica",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "DOENCAS_IMUNOMEDIADAS",
+          "name": "Doenças Imuno-mediadas",
+          "conditions": [
+            {
+              "id": "INFLAMACAO_CRONICA_IMUNOMEDIADA",
+              "name": "Inflamação Crônica Imuno-mediada",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "IMUNODEFICIENCIAS",
+          "name": "Imunodeficiências",
+          "conditions": [
+            {
+              "id": "PRIMARIAS",
+              "name": "Primárias",
+              "episodes": []
+            },
+            {
+              "id": "SECUNDARIAS",
+              "name": "Secundárias",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "HIPERSENSIBILIDADES",
+          "name": "Hipersensibilidades",
+          "conditions": [
+            {
+              "id": "TIPOS_I_II_III_IV",
+              "name": "Tipos I, II, III e IV",
+              "episodes": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INFECTOLOGIA",
+      "name": "INFECTOLOGIA",
+      "order": 21,
+      "syndromes": [
+        {
+          "id": "INFECCOES",
+          "name": "Infecções",
+          "conditions": [
+            {
+              "id": "BACTERIANAS",
+              "name": "Bacterianas",
+              "episodes": []
+            },
+            {
+              "id": "VIRAIS",
+              "name": "Virais",
+              "episodes": []
+            },
+            {
+              "id": "FUNGICAS",
+              "name": "Fúngicas",
+              "episodes": []
+            },
+            {
+              "id": "PARASITARIAS",
+              "name": "Parasitárias",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "PROFILAXIA_IMUNIZACAO",
+          "name": "Profilaxia e Imunização",
+          "conditions": [
+            {
+              "id": "PROFILAXIA_POS_EXPOSICAO",
+              "name": "Profilaxia Pós-Exposição",
+              "episodes": []
+            },
+            {
+              "id": "CONTROLE_INFECCAO",
+              "name": "Controle de Infecção",
+              "episodes": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NEFROLOGIA",
+      "name": "NEFROLOGIA",
+      "order": 22,
+      "syndromes": [
+        {
+          "id": "DOENCAS_RENAIS",
+          "name": "Doenças Renais",
+          "conditions": [
+            {
+              "id": "INJURIA_RENAL_AGUDA",
+              "name": "Injúria Renal Aguda",
+              "episodes": []
+            },
+            {
+              "id": "DOENCA_RENAL_CRONICA",
+              "name": "Doença Renal Crônica",
+              "episodes": []
+            },
+            {
+              "id": "GLOMERULOPATIAS",
+              "name": "Glomerulopatias",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "LITIASE_URINARIA",
+          "name": "Litíase Urinária",
+          "conditions": [
+            {
+              "id": "NEFROLITIASE",
+              "name": "Nefrolitíase",
+              "episodes": []
+            },
+            {
+              "id": "COLICA_RENAL",
+              "name": "Cólica Renal",
+              "episodes": []
+            },
+            {
+              "id": "UROPATIA_OBSTRUTIVA",
+              "name": "Uropatia Obstrutiva",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "INFECCOES_TRATO_URINARIO",
+          "name": "Infecções do Trato Urinário",
+          "conditions": [
+            {
+              "id": "CISTITE",
+              "name": "Cistite",
+              "episodes": []
+            },
+            {
+              "id": "PIELONEFRITE",
+              "name": "Pielonefrite",
+              "episodes": []
+            },
+            {
+              "id": "ITU_RECORRENTE",
+              "name": "ITU Recorrente",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "DISTURBIOS_HIDROELETROLITICOS",
+          "name": "Distúrbios Hidroeletrolíticos",
+          "conditions": [
+            {
+              "id": "HIPONATREMIA",
+              "name": "Hiponatremia",
+              "episodes": []
+            },
+            {
+              "id": "HIPERCALEMIA",
+              "name": "Hipercalemia",
+              "episodes": []
+            },
+            {
+              "id": "HIPOCALEMIA",
+              "name": "Hipocalemia",
+              "episodes": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OFTALMOLOGIA",
+      "name": "OFTALMOLOGIA",
+      "order": 23,
+      "syndromes": [
+        {
+          "id": "DOENCAS_OCULARES",
+          "name": "Doenças Oculares",
+          "conditions": [
+            {
+              "id": "CATARATA",
+              "name": "Catarata",
+              "episodes": []
+            },
+            {
+              "id": "GLAUCOMA",
+              "name": "Glaucoma",
+              "episodes": []
+            },
+            {
+              "id": "CONJUNTIVITES",
+              "name": "Conjuntivites",
+              "episodes": []
+            },
+            {
+              "id": "UVEITES",
+              "name": "Uveítes",
+              "episodes": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ORTOPEDIA",
+      "name": "ORTOPEDIA",
+      "order": 24,
+      "syndromes": [
+        {
+          "id": "TRAUMATOLOGIA_ORTOPEDICA",
+          "name": "Traumatologia Ortopédica",
+          "conditions": [
+            {
+              "id": "FRATURAS",
+              "name": "Fraturas",
+              "episodes": []
+            },
+            {
+              "id": "LUXACOES",
+              "name": "Luxações",
+              "episodes": []
+            },
+            {
+              "id": "ENTORSES",
+              "name": "Entorses",
+              "episodes": []
+            },
+            {
+              "id": "LESOES_LIGAMENTARES",
+              "name": "Lesões Ligamentares",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "DOENCAS_OSTEOARTICULARES",
+          "name": "Doenças Osteoarticulares",
+          "conditions": [
+            {
+              "id": "OSTEOARTROSE",
+              "name": "Osteoartrose",
+              "episodes": []
+            },
+            {
+              "id": "OSTEOPOROSE",
+              "name": "Osteoporose",
+              "episodes": []
+            },
+            {
+              "id": "ARTRITES",
+              "name": "Artrites",
+              "episodes": []
+            },
+            {
+              "id": "LUMBALGIAS",
+              "name": "Lombalgias",
+              "episodes": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OTORRINOLARINGOLOGIA",
+      "name": "OTORRINOLARINGOLOGIA",
+      "order": 25,
+      "syndromes": [
+        {
+          "id": "DOENCAS_OUVIDO",
+          "name": "Doenças de Ouvido",
+          "conditions": [
+            {
+              "id": "OTITE_EXTERNA",
+              "name": "Otite Externa",
+              "episodes": []
+            },
+            {
+              "id": "OTITE_MEDIA",
+              "name": "Otite Média",
+              "episodes": []
+            },
+            {
+              "id": "PERFURACAO_TIMPANICA",
+              "name": "Perfuração Timpânica",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "DOENCAS_NARIZ",
+          "name": "Doenças de Nariz",
+          "conditions": [
+            {
+              "id": "RINITE",
+              "name": "Rinite",
+              "episodes": []
+            },
+            {
+              "id": "SINUSITE",
+              "name": "Sinusite",
+              "episodes": []
+            },
+            {
+              "id": "EPISTAXE",
+              "name": "Epistaxe",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "DOENCAS_GARGANTA",
+          "name": "Doenças de Garganta",
+          "conditions": [
+            {
+              "id": "FARINGITE",
+              "name": "Faringite",
+              "episodes": []
+            },
+            {
+              "id": "AMIGDALITE",
+              "name": "Amigdalite",
+              "episodes": []
+            },
+            {
+              "id": "LARINGITE",
+              "name": "Laringite",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "AUDICAO_E_EQUILIBRIO",
+          "name": "Audição e Equilíbrio",
+          "conditions": [
+            {
+              "id": "VERTIGEM",
+              "name": "Vertigem",
+              "episodes": []
+            },
+            {
+              "id": "HIPOACUSIA",
+              "name": "Hipoacusia",
+              "episodes": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PNEUMOLOGIA",
+      "name": "PNEUMOLOGIA",
+      "order": 26,
+      "syndromes": [
+        {
+          "id": "DOENCAS_OBSTRUTIVAS",
+          "name": "Doenças Obstrutivas",
+          "conditions": [
+            {
+              "id": "ASMA",
+              "name": "Asma",
+              "episodes": []
+            },
+            {
+              "id": "DPOC",
+              "name": "DPOC",
+              "episodes": []
+            },
+            {
+              "id": "BRONQUIECTASIAS",
+              "name": "Bronquiectasias",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "DOENCAS_INFECCIOSAS",
+          "name": "Doenças Infecciosas",
+          "conditions": [
+            {
+              "id": "PNEUMONIA",
+              "name": "Pneumonia",
+              "episodes": []
+            },
+            {
+              "id": "TUBERCULOSE",
+              "name": "Tuberculose",
+              "episodes": []
+            },
+            {
+              "id": "INFECCOES_VIRAIS_RESPIRATORIAS",
+              "name": "Infecções Virais Respiratórias",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "DOENCAS_RESTRITIVAS",
+          "name": "Doenças Restritivas",
+          "conditions": [
+            {
+              "id": "FIBROSE_PULMONAR",
+              "name": "Fibrose Pulmonar",
+              "episodes": []
+            },
+            {
+              "id": "DOENCAS_INTERSTICIAIS",
+              "name": "Doenças Intersticiais",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "DISTURBIOS_RESPIRATORIOS",
+          "name": "Distúrbios Respiratórios",
+          "conditions": [
+            {
+              "id": "DISPNEIA",
+              "name": "Dispneia",
+              "episodes": []
+            },
+            {
+              "id": "HIPOXEMIA",
+              "name": "Hipoxemia",
+              "episodes": []
+            },
+            {
+              "id": "TOSSE_CRONICA",
+              "name": "Tosse Crônica",
+              "episodes": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PREVENTIVA",
+      "name": "PREVENTIVA",
+      "order": 27,
+      "syndromes": [
+        {
+          "id": "PROMOCAO_SAUDE",
+          "name": "Promoção da Saúde",
+          "conditions": [
+            {
+              "id": "RASTREAMENTOS",
+              "name": "Rastreamentos",
+              "episodes": []
+            },
+            {
+              "id": "EDUCACAO_SAUDE",
+              "name": "Educação em Saúde",
+              "episodes": []
+            },
+            {
+              "id": "MUDANCA_ESTILO_VIDA",
+              "name": "Mudança de Estilo de Vida",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "PREVENCAO_DOENCAS",
+          "name": "Prevenção de Doenças",
+          "conditions": [
+            {
+              "id": "PREVENCAO_PRIMARIA",
+              "name": "Prevenção Primária",
+              "episodes": []
+            },
+            {
+              "id": "PREVENCAO_SECUNDARIA",
+              "name": "Prevenção Secundária",
+              "episodes": []
+            },
+            {
+              "id": "PREVENCAO_TERCIARIA",
+              "name": "Prevenção Terciária",
+              "episodes": []
+            }
+          ]
+        },
+        {
+          "id": "SAUDE_PUBLICA",
+          "name": "Saúde Pública",
+          "conditions": [
+            {
+              "id": "EPIDEMIOLOGIA",
+              "name": "Epidemiologia",
+              "episodes": []
+            },
+            {
+              "id": "VIGILANCIA_SAUDE",
+              "name": "Vigilância em Saúde",
+              "episodes": []
+            },
+            {
+              "id": "DETERMINANTES_SOCIAIS",
+              "name": "Determinantes Sociais da Saúde",
+              "episodes": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GASTROENTEROLOGIA",
+      "name": "GASTROENTEROLOGIA",
+      "order": 28,
+      "syndromes": [
+        {
+          "id": "DOENCAS_DO_ESOFAGO",
+          "name": "Doenças do Esôfago",
+          "conditions": []
+        },
+        {
+          "id": "DOENCAS_GASTRICAS",
+          "name": "Doenças Gástricas",
+          "conditions": []
+        },
+        {
+          "id": "DOENCAS_INTESTINAIS",
+          "name": "Doenças Intestinais",
+          "conditions": [
+            {
+              "id": "DIVERTICULITE",
+              "name": "Diverticulite",
+              "episodes": [
+                {
+                  "key": "TOCE.-.Diverticulite.-.conceito.e.fisiopatologia.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "TOCE.-.Diverticulite.-.Manejo.cirurgico.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "TOCE.-.Diverticulite.-.Triagem.e.manejo.ambulatorial.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DOENCAS_HEPATOBILIARES",
+          "name": "Doenças Hepatobiliares",
+          "conditions": [
+            {
+              "id": "COLECISTITE",
+              "name": "Colecistite",
+              "episodes": [
+                {
+                  "key": "TOCE.-.Colecistite.aguda.calculosa.X.acalculosa.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "TOCE.-.Manejo.de.colecisite.aguda.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DOENCAS_PANCREATICAS",
+          "name": "Doenças Pancreáticas",
+          "conditions": [
+            {
+              "id": "PANCREATITE",
+              "name": "Pancreatite",
+              "episodes": [
+                {
+                  "key": "TOCE.-.Fisiopatologia.e.etiologias.da.Pancreatite.aguda.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "TOCE.-.Sintomas.e.diagnostico.da.Pancreatite.aguda_.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                },
+                {
+                  "key": "TOCE.-.Manejo.e.abordagem.da.pancreatite.aguda.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ABDOME_INFLAMATORIO",
+          "name": "Abdome Inflamatório",
+          "conditions": [
+            {
+              "id": "APENDICITE",
+              "name": "Apendicite",
+              "episodes": [
+                {
+                  "key": "TOCE.-.Manejo.de.apendicite.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TOXICOLOGIA",
+      "name": "TOXICOLOGIA",
+      "order": 29,
+      "syndromes": []
+    },
+    {
+      "id": "UTI",
+      "name": "UTI",
+      "order": 30,
+      "syndromes": [
+        {
+          "id": "EPILEPSIA_CRISES_CONVULSIVAS",
+          "name": "Epilepsia e Crises Convulsivas",
+          "conditions": [
+            {
+              "id": "EPILEPSIA_CRISES_CONVULSIVAS",
+              "name": "Epilepsia e Crises Convulsivas",
+              "episodes": [
+                {
+                  "key": "UTI.-.Epilepsia.e.crises.convulsivas.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IAM_E_AVC",
+          "name": "IAM e AVC",
+          "conditions": [
+            {
+              "id": "IAM_E_AVC",
+              "name": "IAM e AVC",
+              "episodes": [
+                {
+                  "key": "UTI.-.IAM.e.AVC.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TRAUMA_MULTIPLAS_VITIMAS",
+          "name": "Trauma e Múltiplas Vítimas",
+          "conditions": [
+            {
+              "id": "TRAUMA_MULTIPLAS_VITIMAS",
+              "name": "Trauma e Múltiplas Vítimas",
+              "episodes": [
+                {
+                  "key": "UTI.-.Trauma.e.multiplas.vitimas.m4a",
+                  "title": "",
+                  "description": "",
+                  "sources": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

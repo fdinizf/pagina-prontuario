@@ -1,0 +1,400 @@
+/* ============================================================================
+   player.css - Estilos do reprodutor de áudio
+   ============================================================================ */
+
+/* ============================================================================
+   CONTAINER PRINCIPAL
+   ============================================================================ */
+
+.player-container {
+  position: fixed;
+  z-index: 10;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1068px, calc(100% - 24px));
+  max-height: min(52vh, 400px);
+  overflow-y: auto;
+  margin: 0;
+  background: linear-gradient(135deg, #3b2035 0%, #241622 72%);
+  border: 2px solid #d96f9f;
+  border-top: 4px solid var(--accent-strong);
+  border-radius: 20px;
+  box-shadow: 0 18px 48px #080408d9;
+  backdrop-filter: blur(16px);
+  padding: 1rem;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body.light .player-container {
+  background: linear-gradient(135deg, #fff 0%, #ffe4ef 100%);
+  border-color: var(--accent);
+  border-top-color: var(--accent-strong);
+  box-shadow: 0 18px 42px #8e426044;
+}
+
+body:not(.light) .player-container {
+  --bg: #102d3a;
+  --panel: #102d3a;
+  --panel2: #16475a;
+  --text: #eaffff;
+  --muted: #a9d8de;
+  --accent: #42ded2;
+  --accent-strong: #a1fff1;
+  --line: #236276;
+  --control: #16475a;
+  --control-hover: #21778a;
+  background: linear-gradient(135deg, #102d3a 0%, #123b4a 58%, #15263a 100%);
+  border: 2px solid #45d6d0;
+  border-top: 4px solid #a1fff1;
+  box-shadow: 0 0 0 4px #35d7cc33, 0 18px 48px #020d18e6;
+}
+
+body:not(.light) .player-container .btn:hover {
+  box-shadow: 0 4px 14px #42ded255;
+}
+
+body:not(.light) .player-container .play-main {
+  box-shadow: 0 0 0 5px #42ded233, 0 5px 18px #42ded255;
+}
+
+body:not(.light) .player-container .speed,
+body:not(.light) .player-container .bookmark-form input {
+  background: var(--panel2);
+}
+
+/* ============================================================================
+   AUDIO ELEMENT (HIDDEN)
+   ============================================================================ */
+
+.player-container audio {
+  display: none;
+}
+
+/* ============================================================================
+   TRACK ATUAL
+   ============================================================================ */
+
+.player-now {
+  font-weight: 650;
+  font-size: 1.05rem;
+  margin: 0 0 0.4rem 0;
+  color: var(--accent-strong);
+  overflow-wrap: anywhere;
+  min-height: 1.5em;
+}
+
+.player-now.empty {
+  color: var(--muted);
+}
+
+/* ============================================================================
+   BARRA DE PROGRESSO
+   ============================================================================ */
+
+.player-seek-wrap {
+  height: 42px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0.2rem 0;
+  user-select: none;
+}
+
+.player-seek {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 8px;
+  outline: none;
+  cursor: pointer;
+  margin: 0;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0%,
+    var(--accent) var(--progress, 0%),
+    var(--line) var(--progress, 0%),
+    var(--line) 100%
+  );
+  transition: background 0.1s;
+}
+
+.player-seek::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 32px;
+  height: 34px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.player-seek::-moz-range-thumb {
+  width: 32px;
+  height: 34px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.player-pig {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 27px;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 1;
+  transition: left 0.1s;
+}
+
+/* ============================================================================
+   TEMPOS
+   ============================================================================ */
+
+.player-times {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.25rem 0 0.4rem 0;
+  font-size: 0.76rem;
+}
+
+.player-time-box {
+  display: flex;
+  gap: 0.35rem;
+  align-items: baseline;
+  color: var(--muted);
+}
+
+.player-time-box strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.player-time-box:last-child {
+  text-align: right;
+}
+
+/* ============================================================================
+   CONTROLES
+   ============================================================================ */
+
+.player-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.55rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0.4rem 0 0;
+}
+
+.player-controls label {
+  margin-left: 0.15rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  user-select: none;
+}
+
+.player-controls .speed {
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.9rem;
+}
+
+.player-controls .volume {
+  width: 82px;
+  accent-color: var(--accent);
+}
+
+.player-play-main {
+  width: 62px;
+  height: 62px;
+  min-height: 62px;
+  font-size: 1.55rem;
+  background: var(--accent);
+  color: #28121f;
+  border: 2px solid var(--accent-strong);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 20%, transparent),
+    0 5px 18px #f08ab855;
+  transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.player-play-main:hover {
+  background: var(--accent-strong);
+  color: #28121f;
+  transform: scale(1.06);
+}
+
+/* ============================================================================
+   FORMULÁRIO DE BOOKMARK
+   ============================================================================ */
+
+.player-bookmark-form {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.7rem 0 0;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+
+.player-bookmark-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.58rem 0.8rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.player-bookmark-form input::placeholder {
+  color: var(--muted);
+}
+
+.player-bookmark-form .char-count {
+  font-size: 0.75rem;
+  color: var(--muted);
+  min-width: 35px;
+  text-align: right;
+}
+
+.player-bookmark-form .btn {
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.75rem;
+  min-height: auto;
+}
+
+/* ============================================================================
+   STATUS E ERROS
+   ============================================================================ */
+
+.player-status {
+  color: var(--muted);
+  padding: 0.75rem 0;
+  font-size: 0.9rem;
+  min-height: 1.5em;
+}
+
+.player-status.error {
+  color: #ffb1bf;
+}
+
+/* ============================================================================
+   COLLAPSED STATE
+   ============================================================================ */
+
+.player-container.is-collapsed .player-times,
+.player-container.is-collapsed .player-controls > :not(#playerPlayPause),
+.player-container.is-collapsed .player-bookmark-form {
+  display: none;
+}
+
+.player-container.is-collapsed .player-now {
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 5rem;
+  margin-bottom: 0.1rem;
+}
+
+.player-container.is-collapsed .player-seek-wrap {
+  height: 20px;
+  margin: 0 0.4rem;
+}
+
+.player-container.is-collapsed .player-controls {
+  margin: 0;
+}
+
+.player-container.is-collapsed #playerPlayPause {
+  width: 42px;
+  height: 42px;
+  min-height: 42px;
+  font-size: 1.1rem;
+}
+
+.player-toggle {
+  position: absolute;
+  right: 0.7rem;
+  top: 0.55rem;
+  z-index: 2;
+  min-height: 32px;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--control);
+  color: var(--text);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.player-toggle:hover {
+  background: var(--control-hover);
+  transform: translateY(-1px);
+}
+
+.player-toggle[hidden] {
+  display: none;
+}
+
+/* ============================================================================
+   RESPONSIVIDADE
+   ============================================================================ */
+
+@media (max-width: 650px) {
+  .player-container {
+    width: calc(100% - 16px);
+    bottom: max(8px, env(safe-area-inset-bottom));
+    max-height: 58vh;
+    padding: 0.8rem;
+  }
+
+  .player-controls {
+    gap: 0.4rem;
+  }
+
+  .player-controls .btn:not(.round-btn) {
+    font-size: 0.88rem;
+    padding: 0.44rem 0.65rem;
+  }
+
+  .player-controls label {
+    font-size: 0.7rem;
+  }
+
+  .player-controls .volume {
+    width: 65px;
+  }
+
+  .player-play-main {
+    width: 58px;
+    height: 58px;
+    min-height: 58px;
+    font-size: 1.45rem;
+  }
+
+  .player-bookmark-form {
+    flex-wrap: wrap;
+  }
+
+  .player-bookmark-form input {
+    flex-basis: 100%;
+  }
+
+  .player-seek-wrap {
+    height: 24px;
+  }
+}

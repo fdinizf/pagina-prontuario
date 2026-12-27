@@ -1,0 +1,234 @@
+/* ============================================================================
+   theme.css - Variáveis globais de tema
+   ============================================================================ */
+
+:root {
+  color-scheme: dark;
+  --bg: #181118;
+  --panel: #281b27;
+  --panel2: #352431;
+  --text: #fff1f7;
+  --muted: #c5aab9;
+  --accent: #f08ab8;
+  --accent-strong: #ffafd0;
+  --line: #57384d;
+  --shadow: 0 12px 36px #09050999;
+  --control: #793653;
+  --control-hover: #a94c76;
+}
+
+body.light {
+  color-scheme: light;
+  --bg: #fff5f9;
+  --panel: #fff;
+  --panel2: #ffeaf2;
+  --text: #392332;
+  --muted: #806476;
+  --accent: #d34f8c;
+  --accent-strong: #b83372;
+  --line: #f0c5d8;
+  --shadow: 0 12px 36px #8e426022;
+  --control: #f6c4d9;
+  --control-hover: #ed9cbe;
+}
+
+body:not(.light) .player-container {
+  --bg: #102d3a;
+  --panel: #102d3a;
+  --panel2: #16475a;
+  --text: #eaffff;
+  --muted: #a9d8de;
+  --accent: #42ded2;
+  --accent-strong: #a1fff1;
+  --line: #236276;
+  --control: #16475a;
+  --control-hover: #21778a;
+}
+
+/* ============================================================================
+   Reset e base
+   ============================================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  transition: background 0.2s, color 0.2s;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: 600;
+}
+
+h1 {
+  color: var(--accent-strong);
+  font-size: 1.45rem;
+  letter-spacing: 0.04em;
+}
+
+h2 {
+  font-size: 1.1rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+p {
+  margin: 0 0 1rem 0;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+a:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+
+/* ============================================================================
+   Botões e inputs
+   ============================================================================ */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.btn {
+  min-height: 42px;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--text);
+  background: var(--control);
+  transition: transform 0.15s, background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  background: var(--control-hover);
+  box-shadow: 0 4px 14px #f08ab855;
+}
+
+.btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #28121f;
+}
+
+.btn.round-btn {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+input[type="search"],
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+  padding: 0.58rem 0.85rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input[type="search"]:focus,
+input[type="text"]:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent)33;
+}
+
+input[type="range"] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ============================================================================
+   Utilidades
+   ============================================================================ */
+
+:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.text-small {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gap-sm {
+  gap: 0.5rem;
+}
+
+.gap-md {
+  gap: 1rem;
+}
+
+.gap-lg {
+  gap: 1.5rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

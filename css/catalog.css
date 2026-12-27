@@ -1,0 +1,583 @@
+/* ============================================================================
+   catalog.css - Estilos específicos da página de catálogo
+   ============================================================================ */
+
+/* ============================================================================
+   TOOLBAR
+   ============================================================================ */
+
+.toolbar {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.toolbar input {
+  flex: 1;
+  min-width: 200px;
+  width: auto;
+}
+
+.toolbar .btn {
+  flex-shrink: 0;
+}
+
+/* ============================================================================
+   EPISODES CONTAINER
+   ============================================================================ */
+
+.episodes-container {
+  display: grid;
+  gap: 1rem;
+}
+
+/* ============================================================================
+   MODULES E SUBMODULES (ACCORDIONS)
+   ============================================================================ */
+
+.module {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+  background: var(--panel);
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.module > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--panel2) 50%, var(--panel));
+  transition: background 0.15s;
+}
+
+.module > summary:hover {
+  background: color-mix(in srgb, var(--panel2) 60%, var(--panel));
+}
+
+.module > summary::-webkit-details-marker {
+  display: none;
+}
+
+.module > summary:after {
+  content: '➕';
+  color: var(--accent);
+  font-size: 1.1rem;
+  margin-left: auto;
+}
+
+.module[open] > summary:after {
+  content: '➖';
+}
+
+.module[open] {
+  border-color: color-mix(in srgb, var(--accent) 70%, var(--line));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.module.active-module {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent),
+    0 8px 24px #09050930;
+}
+
+.module.active-module > summary {
+  background: color-mix(in srgb, var(--accent) 15%, var(--panel));
+}
+
+.module-count {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 400;
+  margin-left: auto;
+}
+
+/* ============================================================================
+   SUBMODULES
+   ============================================================================ */
+
+.submodule {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 0.44rem 0.8rem;
+  background: color-mix(in srgb, var(--panel2) 38%, var(--panel));
+  overflow: hidden;
+}
+
+.submodule > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.62rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  color: var(--accent-strong);
+  font-size: 0.86rem;
+  font-weight: 650;
+  background: color-mix(in srgb, var(--panel2) 50%, var(--panel));
+  transition: background 0.15s;
+}
+
+.submodule > summary:hover {
+  background: color-mix(in srgb, var(--panel2) 60%, var(--panel));
+}
+
+.submodule > summary::-webkit-details-marker {
+  display: none;
+}
+
+.submodule > summary:after {
+  content: '➕';
+  color: var(--accent);
+  font-size: 0.9rem;
+  margin-left: auto;
+}
+
+.submodule[open] > summary:after {
+  content: '➖';
+}
+
+.submodule[open] {
+  border-left: 3px solid var(--accent);
+}
+
+.submodule-count {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 400;
+  margin-left: auto;
+}
+
+/* ============================================================================
+   AUDIO ROW (EPISÓDIO EM LISTA)
+   ============================================================================ */
+
+.audio-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+  padding: 0.55rem 0.5rem;
+  border-radius: 8px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.audio-row:first-child {
+  border-top: none;
+  padding-top: 0.75rem;
+}
+
+.audio-row.is-playing {
+  background: color-mix(in srgb, var(--accent) 15%, var(--panel));
+  border-top-color: var(--accent);
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+.audio-row:hover {
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+}
+
+.episode-play {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel2);
+  color: var(--accent-strong);
+  font-size: 0.95rem;
+  transition: transform 0.15s, background 0.15s, border-color 0.15s;
+  cursor: pointer;
+}
+
+.episode-play:hover {
+  transform: scale(1.08);
+  background: var(--control-hover);
+  border-color: var(--accent);
+}
+
+.audio-row.is-playing .episode-play {
+  background: var(--accent);
+  color: #28121f;
+  border-color: var(--accent-strong);
+}
+
+.episode-title {
+  flex: 1;
+  min-width: 0;
+  padding: 0.3rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-weight: 400;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.episode-title:hover,
+.episode-title.current {
+  color: var(--accent-strong);
+}
+
+.audio-row.is-playing .episode-title {
+  color: var(--accent-strong);
+  font-weight: 650;
+}
+
+.heard {
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  user-select: none;
+}
+
+.heard input {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.fav {
+  width: 36px;
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--panel2);
+  color: var(--muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.fav:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.fav.active {
+  color: #ff6b9f;
+  border-color: #ff6b9f;
+}
+
+/* ============================================================================
+   EPISODE CARD (CATÁLOGO COM DESCRIÇÃO)
+   ============================================================================ */
+
+.episode-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.episode-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 16px #09050920;
+}
+
+.episode-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.episode-card .episode-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.episode-card .fav {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+}
+
+.episode-description {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+/* ============================================================================
+   SOURCES / FONTES
+   ============================================================================ */
+
+.episode-sources {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: color-mix(in srgb, var(--panel2) 50%, var(--panel));
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+}
+
+.episode-sources > summary {
+  cursor: pointer;
+  color: var(--accent-strong);
+  font-weight: 600;
+  user-select: none;
+  margin-bottom: 0.5rem;
+}
+
+.episode-sources > summary::-webkit-details-marker {
+  display: none;
+}
+
+.episode-sources > summary:before {
+  content: '📚 ';
+}
+
+.episode-sources[open] > summary:before {
+  content: '📖 ';
+}
+
+.episode-sources ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.5rem;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.episode-sources li {
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+  padding-left: 1rem;
+  position: relative;
+}
+
+.episode-sources li:before {
+  content: '◾';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+/* ============================================================================
+   META / BADGES
+   ============================================================================ */
+
+.episode-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.4rem 0.75rem;
+  background: var(--control);
+  color: var(--text);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge.secondary {
+  background: color-mix(in srgb, var(--accent) 20%, var(--panel));
+  color: var(--accent-strong);
+  border: 1px solid var(--accent);
+}
+
+.badge.primary {
+  background: var(--accent);
+  color: #28121f;
+}
+
+.badge.heard {
+  background: color-mix(in srgb, #00ff00 20%, var(--panel));
+  color: #00ff00;
+}
+
+/* ============================================================================
+   CONTROLES
+   ============================================================================ */
+
+.episode-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.episode-controls .btn {
+  flex: 1;
+  min-width: 150px;
+}
+
+/* ============================================================================
+   HISTORY PANEL
+   ============================================================================ */
+
+.history-panel {
+  position: sticky;
+  top: 100px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+.history-list {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-align: left;
+  color: var(--text);
+  transition: border-color 0.15s, transform 0.15s;
+  cursor: pointer;
+}
+
+.history-item:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.history-play {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--control);
+  color: var(--text);
+}
+
+.history-meta {
+  min-width: 0;
+}
+
+.history-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.history-date {
+  display: block;
+  color: var(--muted);
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================================================
+   EMPTY STATE
+   ============================================================================ */
+
+.empty-state,
+.small {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* ============================================================================
+   RESPONSIVIDADE
+   ============================================================================ */
+
+@media (max-width: 850px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 250px;
+  }
+
+  .history-panel {
+    top: 90px;
+  }
+}
+
+@media (max-width: 650px) {
+  body {
+    padding-bottom: 100px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .toolbar input {
+    width: 100%;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .history-panel {
+    position: static;
+    max-height: none;
+  }
+
+  .episode-card {
+    padding: 1rem;
+  }
+
+  .episode-card-header {
+    gap: 0.75rem;
+  }
+
+  .episode-description {
+    font-size: 0.9rem;
+  }
+
+  .module > summary,
+  .submodule > summary {
+    padding: 0.65rem;
+  }
+
+  .audio-row {
+    gap: 0.5rem;
+    padding: 0.4rem 0.35rem;
+  }
+
+  .episode-play {
+    width: 32px;
+    height: 32px;
+  }
+
+  .fav {
+    width: 32px;
+    height: 32px;
+  }
+
+  .heard {
+    font-size: 0.75rem;
+  }
+}
