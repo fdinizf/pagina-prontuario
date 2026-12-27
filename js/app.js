@@ -164,36 +164,147 @@ async function renderHome() {
 
   DOM.clear(main);
 
+  const specialtiesWithEpisodes = SpecialtyParser.filterSpecialtiesWithEpisodes(
+    AppState.catalog?.specialties || []
+  );
+  const newAudioTracks = AppState.episodesFlat.filter(track =>
+    track.specialtyId.startsWith('NOVOS_AUDIOS')
+  );
+  const favoriteTracks = AppState.episodesFlat
+    .filter(track => FavoritesManager.has(track.key));
+
   const layout = DOM.create('div', { class: 'layout' });
   const mainColumn = DOM.create('div', { class: 'main-column' });
 
-  const welcomePanel = DOM.create('section', { class: 'panel' });
+  const welcomePanel = DOM.create('section', { class: 'panel home-hero' });
   welcomePanel.innerHTML = `
-    <h2>🏠 Bem-vindo ao R.A.P.I.D.I.M</h2>
-    <p>Revisão e Atualização de Patologias e Indicações Diagnósticas Inteligentes em Medicina</p>
-    <p style="color: var(--muted); font-size: 0.9rem;">
-      Acesse o <a href="${CONFIG.ROUTES.CATALOG}" data-link>catálogo completo</a> para explorar todos os episódios.
-    </p>
+    <p class="home-eyebrow">R.A.P.I.D.I.M · Áudio para revisão clínica</p>
+    <h2>Seu próximo episódio começa aqui.</h2>
+    <p class="home-intro">Explore revisões clínicas por especialidade, síndrome ou condição e continue de onde parou.</p>
+    <a class="btn home-primary-action" href="${CONFIG.ROUTES.CATALOG}" data-link>
+      Explorar catálogo <span aria-hidden="true">→</span>
+    </a>
+    <div class="home-stats" aria-label="Resumo do catálogo">
+      <div class="home-stat">
+        <strong>${AppState.episodesFlat.length}</strong>
+        <span>episódios</span>
+      </div>
+      <div class="home-stat">
+        <strong>${specialtiesWithEpisodes.length}</strong>
+        <span>especialidades com episódios</span>
+      </div>
+    </div>
   `;
+  welcomePanel.querySelector('.home-primary-action').addEventListener('click', () => {
+    AppState.searchQuery = '';
+    AppState.favoritesOnly = false;
+  });
 
   mainColumn.append(welcomePanel);
 
-  if (AppState.episodesFlat.length > 0) {
-    const favoriteTracks = AppState.episodesFlat
-      .filter(t => FavoritesManager.has(t.key))
-      .slice(0, 5);
+  const homeActions = DOM.create('nav', {
+    class: 'home-actions',
+    attrs: { 'aria-label': 'Atalhos' }
+  });
+  const favoritesAction = DOM.create('button', {
+    class: 'panel home-action',
+    attrs: { type: 'button' }
+  });
+  favoritesAction.innerHTML = `
+    <span class="home-action-icon" aria-hidden="true">☆</span>
+    <span><strong>Favoritos</strong><small>${favoriteTracks.length} episódio${favoriteTracks.length === 1 ? '' : 's'} salvo${favoriteTracks.length === 1 ? '' : 's'}</small></span>
+    <span class="home-action-arrow" aria-hidden="true">→</span>
+  `;
+  favoritesAction.addEventListener('click', () => {
+    AppState.searchQuery = '';
+    AppState.favoritesOnly = true;
+    Router.navigate(CONFIG.ROUTES.CATALOG);
+  });
 
-    if (favoriteTracks.length > 0) {
-      const favPanel = DOM.create('section', { class: 'panel' });
+  const historyAction = DOM.create('button', {
+    class: 'panel home-action',
+    attrs: { type: 'button' }
+  });
+  historyAction.innerHTML = `
+    <span class="home-action-icon" aria-hidden="true">◷</span>
+    <span><strong>Continuar ouvindo</strong><small>Volte aos episódios recentes</small></span>
+    <span class="home-action-arrow" aria-hidden="true">↓</span>
+  `;
+  historyAction.addEventListener('click', () => {
+    DOM.$('#home-history')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  homeActions.append(favoritesAction, historyAction);
+
+  if (newAudioTracks.length > 0) {
+    const newAudioAction = DOM.create('button', {
+      class: 'panel home-action',
+      attrs: { type: 'button' }
+    });
+    newAudioAction.innerHTML = `
+      <span class="home-action-icon" aria-hidden="true">✦</span>
+      <span><strong>Novos áudios</strong><small>${newAudioTracks.length} aguardando classificação</small></span>
+      <span class="home-action-arrow" aria-hidden="true">→</span>
+    `;
+    newAudioAction.addEventListener('click', () => {
+      AppState.searchQuery = 'Novos áudios';
+      AppState.favoritesOnly = false;
+      Router.navigate(CONFIG.ROUTES.CATALOG);
+    });
+    homeActions.append(newAudioAction);
+  }
+
+  mainColumn.append(homeActions);
+
+  if (newAudioTracks.length > 0) {
+    const newAudioPanel = DOM.create('section', {
+      class: 'panel home-new-audios',
+      attrs: { id: 'home-new-audios' }
+    });
+    newAudioPanel.innerHTML = `
+      <div class="section-heading">
+        <h2>✦ Novos áudios</h2>
+        <p>${newAudioTracks.length} para classificar</p>
+      </div>
+      <p class="home-section-intro">Áudios recém-adicionados à release, disponíveis enquanto aguardam classificação.</p>
+    `;
+    const newAudioList = DOM.create('div');
+    for (const track of newAudioTracks.slice(0, 3)) {
+      const episode = { key: track.key, title: track.title, description: track.description };
+      newAudioList.append(EpisodeRenderer.renderEpisodeRow(episode, track, false, {
+        onPlayClick: (selectedEpisode, selectedTrack) => playTrack(selectedTrack),
+        onHeardToggle: (selectedEpisode, checked) => {
+          if (checked) HeardManager.add(selectedEpisode.key);
+          else HeardManager.remove(selectedEpisode.key);
+        },
+        onFavoriteClick: (selectedEpisode, isFavorite) => {
+          if (isFavorite) FavoritesManager.add(selectedEpisode.key);
+          else FavoritesManager.remove(selectedEpisode.key);
+          renderHome();
+        }
+      }));
+    }
+    newAudioPanel.append(newAudioList);
+    mainColumn.append(newAudioPanel);
+  }
+
+  if (AppState.episodesFlat.length > 0) {
+    const recentFavoriteTracks = favoriteTracks.slice(0, 5);
+
+    if (recentFavoriteTracks.length > 0) {
+      const favPanel = DOM.create('section', {
+        class: 'panel',
+        attrs: { id: 'home-favorites' }
+      });
       favPanel.innerHTML = `
         <div class="section-heading">
           <h2>⭐ Favoritos Recentes</h2>
-          <p>${favoriteTracks.length} episódio${favoriteTracks.length !== 1 ? 's' : ''}</p>
+          <p>${recentFavoriteTracks.length} episódio${recentFavoriteTracks.length !== 1 ? 's' : ''}</p>
         </div>
       `;
 
       const favList = DOM.create('div');
-      for (const track of favoriteTracks) {
+      for (const track of recentFavoriteTracks) {
         const fakeEpisode = {
           key: track.key,
           title: track.title,
@@ -227,6 +338,7 @@ async function renderHome() {
       <p id="historyCount">Seus últimos episódios</p>
     </div>
   `;
+  sidebar.id = 'home-history';
 
   const historyList = DOM.create('div', { class: 'history-list' });
   renderHistory(historyList);
@@ -254,11 +366,16 @@ async function renderCatalog() {
       id: 'searchCatalog'
     }
   });
+  searchInput.value = AppState.searchQuery;
 
   const favBtn = DOM.create('button', {
     class: 'btn',
-    text: '☆ Favoritos',
-    attrs: { type: 'button', id: 'favoritesBtn' }
+    text: AppState.favoritesOnly ? '★ Todos' : '☆ Favoritos',
+    attrs: {
+      type: 'button',
+      id: 'favoritesBtn',
+      'aria-pressed': String(AppState.favoritesOnly)
+    }
   });
 
   favBtn.addEventListener('click', () => {
