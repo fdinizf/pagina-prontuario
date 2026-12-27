@@ -67,6 +67,41 @@ test('every catalog episode becomes a playlist track when its release asset exis
   assert.ok(tracks.every(track => track.url && track.title));
 });
 
+test('display titles do not replace release filenames', () => {
+  const episodes = catalog.specialties.flatMap(specialty =>
+    specialty.syndromes.flatMap(syndrome =>
+      syndrome.conditions.flatMap(condition => condition.episodes)
+    )
+  );
+
+  assert.equal(episodes.length, catalog.total_episodes);
+  assert.ok(episodes.every(episode =>
+    typeof episode.title === 'string' &&
+    episode.title.trim() &&
+    episode.title !== episode.key
+  ));
+  assert.equal(
+    episodes.find(episode => episode.key === 'HMEC.-.ACLS.AHA.2025.-.Parte.1.m4a').title,
+    'ACLS AHA 2025 — Parte 1'
+  );
+  assert.equal(
+    episodes.find(episode => episode.key === 'NCS.-.SP.1.4.-.Diagnostico_das_sindromes_hipertensivas_na_gestacao.m4a').title,
+    'Diagnóstico das Síndromes Hipertensivas na Gestação'
+  );
+
+  DataManager.catalog = catalog;
+  DataManager.releaseAssets = episodes.map(episode => ({
+    name: episode.key,
+    browser_download_url: `https://github.com/fdinizf/pagina-prontuario/releases/download/1.0/${encodeURIComponent(episode.key)}`
+  }));
+
+  const tracks = DataManager.getAllEpisodesFlat();
+  assert.deepEqual(
+    tracks.map(track => [track.key, track.title]),
+    episodes.map(episode => [episode.key, episode.title])
+  );
+});
+
 test('UTI stays an independent module with its existing episode mappings', () => {
   const intensiveCare = catalog.specialties.find(module => module.id === 'UTI');
   const episodes = intensiveCare.syndromes.flatMap(syndrome =>

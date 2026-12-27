@@ -23,43 +23,43 @@
               "episodes": [
                 {
                   "key": "HMEC.-.ACLS.AHA.2025.-.Parte.1.m4a",
-                  "title": "",
+                  "title": "ACLS AHA 2025 — Parte 1",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "HMEC.-.ACLS.AHA.2025.-.Parte.2.-.Arritimias.m4a",
-                  "title": "",
+                  "title": "ACLS AHA 2025 — Parte 2: Arritmias",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "HMEC.-.BLS.AHA.2025.m4a",
-                  "title": "",
+                  "title": "BLS AHA 2025",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "HMEC.-.Cuidados.pos-PCR.m4a",
-                  "title": "",
+                  "title": "Cuidados pós-PCR",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "HMEC.-.Farmacologia_da_parada_cardiaca_no_ACLS_2025.m4a",
-                  "title": "",
+                  "title": "Farmacologia da Parada Cardíaca no ACLS 2025",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "HMEC.-.Salvando.cerebro.pos-PRC.m4a",
-                  "title": "",
+                  "title": "Salvando o Cérebro no Pós-PCR",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "NCS.-.SP.1.5.-.PALS.e.PBLS.m4a",
-                  "title": "",
+                  "title": "PALS e PBLS",
                   "description": "",
                   "sources": []
                 }
@@ -71,25 +71,25 @@
               "episodes": [
                 {
                   "key": "NCS.-.SP.1.2.-.Condutas_e_armadilhas_no_IAM_sem_supra.m4a",
-                  "title": "",
+                  "title": "Condutas e Armadilhas no IAM sem Supradesnivelamento de ST",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "NCS.-.SP.1.2.-.IAM.-.ECG.e.paredes.m4a",
-                  "title": "",
+                  "title": "IAM: ECG e Paredes Cardíacas",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "NCS.-.SP.1.2.-.Manejo_do_infarto_com_supra_de_ST.m4a",
-                  "title": "",
+                  "title": "Manejo do Infarto com Supradesnivelamento de ST",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "NCS.-.SP.1.2.-.Tratamento.inicial.de.SCA.m4a",
-                  "title": "",
+                  "title": "Tratamento Inicial das Síndromes Coronarianas Agudas",
                   "description": "",
                   "sources": []
                 }
@@ -107,31 +107,31 @@
               "episodes": [
                 {
                   "key": "TOCE.-.Queimados.-.pt.1.m4a",
-                  "title": "",
+                  "title": "Queimados — Parte 1",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "TOCE.-.Queimados.-.pt.2.m4a",
-                  "title": "",
+                  "title": "Queimados — Parte 2",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "TOCE.-.Queimados.-.pt.3.m4a",
-                  "title": "",
+                  "title": "Queimados — Parte 3",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "TOCE.-.Queimados.-.pt.4.m4a",
-                  "title": "",
+                  "title": "Queimados — Parte 4",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "xABCDE.e.os.choques.do.trauma.m4a",
-                  "title": "",
+                  "title": "xABCDE e os Choques do Trauma",
                   "description": "",
                   "sources": []
                 }
@@ -149,13 +149,13 @@
               "episodes": [
                 {
                   "key": "HMEC.-.Sepse.-.pt.1.m4a",
-                  "title": "",
+                  "title": "Sepse — Parte 1",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "HMEC.-.Sepse.-.pt.2.m4a",
-                  "title": "",
+                  "title": "Sepse — Parte 2",
                   "description": "",
                   "sources": []
                 }
@@ -167,7 +167,7 @@
               "episodes": [
                 {
                   "key": "NCS.-.SP.1.3.-.Manejo_da_encefalopatia_hipertensiva_na_emergencia.m4a",
-                  "title": "",
+                  "title": "Manejo da Encefalopatia Hipertensiva na Emergência",
                   "description": "",
                   "sources": []
                 }
@@ -195,13 +195,13 @@
               "episodes": [
                 {
                   "key": "NCS.-.2.2.-.Cetoacidose.e.EHH.-.parte.1.m4a",
-                  "title": "",
+                  "title": "Cetoacidose Diabética e EHH — Parte 1",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "NCS.-.2.2.-.Cetoacidose.e.EHH.-.parte.2.m4a",
-                  "title": "",
+                  "title": "Cetoacidose Diabética e EHH — Parte 2",
                   "description": "",
                   "sources": []
                 }
@@ -219,13 +219,13 @@
               "episodes": [
                 {
                   "key": "TOCE.-.abdome.agudo.parte.1.m4a",
-                  "title": "",
+                  "title": "Abdome Agudo — Parte 1",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "TOCE.-.abdome.agudo.parte.2.m4a",
-                  "title": "",
+                  "title": "Abdome Agudo — Parte 2",
                   "description": "",
                   "sources": []
                 }
@@ -237,7 +237,7 @@
               "episodes": [
                 {
                   "key": "TOCE.-.Apendicite_aguda_no_pronto-socorro.m4a",
-                  "title": "",
+                  "title": "Apendicite Aguda no Pronto-Socorro",
                   "description": "",
                   "sources": []
                 }
@@ -249,7 +249,7 @@
               "episodes": [
                 {
                   "key": "TOCE-.abdome.isquemico.m4a",
-                  "title": "",
+                  "title": "Abdome Isquêmico",
                   "description": "",
                   "sources": []
                 }
@@ -261,13 +261,13 @@
               "episodes": [
                 {
                   "key": "TOCE.-.Adbome.obstrutivo.m4a",
-                  "title": "",
+                  "title": "Abdome Obstrutivo",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "TOCE.-.Volvo.sigmoide.m4a",
-                  "title": "",
+                  "title": "Volvo Sigmoide",
                   "description": "",
                   "sources": []
                 }
@@ -279,13 +279,13 @@
               "episodes": [
                 {
                   "key": "TOCE.-.Hemorragia_digestiva_baixa_na_emergencia.m4a",
-                  "title": "",
+                  "title": "Hemorragia Digestiva Baixa na Emergência",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "TOCE.-.Manejo_da_Hemorragia_Digestiva_Alta_na_Emergencia.m4a",
-                  "title": "",
+                  "title": "Manejo da Hemorragia Digestiva Alta na Emergência",
                   "description": "",
                   "sources": []
                 }
@@ -343,7 +343,7 @@
               "episodes": [
                 {
                   "key": "Crise.convulsiva.m4a",
-                  "title": "",
+                  "title": "Primeira Crise Convulsiva",
                   "description": "",
                   "sources": []
                 }
@@ -361,25 +361,25 @@
               "episodes": [
                 {
                   "key": "HMEC.-.Sindromes.hipertensivas.na.gestacao.-.pt.4.m4a",
-                  "title": "",
+                  "title": "Síndromes Hipertensivas na Gestação — Parte 4",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "HMEC.-.Sindromes.hipertensivas.na.gestacao.-.pt.5.m4a",
-                  "title": "",
+                  "title": "Síndromes Hipertensivas na Gestação — Parte 5",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "HMEC.-.Sindromes.hipertensivas.na.gestacao.-.pt.6.m4a",
-                  "title": "",
+                  "title": "Síndromes Hipertensivas na Gestação — Parte 6",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "NCS.-.SP.1.4.-.Sindrome_HELLP_e_a_falsa_dor_epigastrica.m4a",
-                  "title": "",
+                  "title": "Síndrome HELLP e a Falsa Dor Epigástrica",
                   "description": "",
                   "sources": []
                 }
@@ -417,31 +417,31 @@
               "episodes": [
                 {
                   "key": "Obstrucao.de.vias.aereas.na.pediatria.m4a",
-                  "title": "",
+                  "title": "Obstrução de Vias Aéreas na Pediatria",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "NCS.-.SP.1.5.-.Bronquiolite.em.crianca.pt.1.m4a",
-                  "title": "",
+                  "title": "Bronquiolite na Criança — Parte 1",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "NCS.-.SP.1.5.-.Bronquiolite.em.crianca.pt.2.m4a",
-                  "title": "",
+                  "title": "Bronquiolite na Criança — Parte 2",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "NCS.-.SP.1.5.-.Bronquiolite.em.crianca.pt.3.m4a",
-                  "title": "",
+                  "title": "Bronquiolite na Criança — Parte 3",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "NCS.-.SP.1.5.-.reconhecendo.deterioracao.pediatrica.aguda.e.manejo.inicial.das.vias.aereas.m4a",
-                  "title": "",
+                  "title": "Deterioração Pediátrica Aguda e Manejo Inicial das Vias Aéreas",
                   "description": "",
                   "sources": []
                 }
@@ -479,31 +479,31 @@
               "episodes": [
                 {
                   "key": "Abordagem.geral.das.intoxicacoes.m4a",
-                  "title": "",
+                  "title": "Abordagem Geral das Intoxicações",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "Intoxicacao.-.alcoois.m4a",
-                  "title": "",
+                  "title": "Intoxicações por Álcoois",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "Intoxicacao.-.CO.e.cianeto.m4a",
-                  "title": "",
+                  "title": "Intoxicações por Monóxido de Carbono e Cianeto",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "Intoxicacao.-.Opioides.Paracetamol.Antidepressivos.Triciclicos.Benzodiazepinicos.e.Antiarritmicos.m4a",
-                  "title": "",
+                  "title": "Intoxicações por Opioides, Paracetamol, Tricíclicos, Benzodiazepínicos e Antiarritmicos",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "Intoxicacao.-.Simpaticomimeticos.Anticolinergicos.e.a.Tempestade.Colinergica.m4a",
-                  "title": "",
+                  "title": "Intoxicações por Simpaticomiméticos, Anticolinérgicos e Tempestade Colinérgica",
                   "description": "",
                   "sources": []
                 }
@@ -533,7 +533,7 @@
               "episodes": [
                 {
                   "key": "NCS.-.SP.1.1.-.Abordagem.das.arritmias.m4a",
-                  "title": "",
+                  "title": "Arritmias",
                   "description": "",
                   "sources": []
                 }
@@ -545,7 +545,7 @@
               "episodes": [
                 {
                   "key": "NCS.-.SP.1.1.-.FA.parte.1.m4a",
-                  "title": "",
+                  "title": "Fibrilação Atrial — Parte 1",
                   "description": "",
                   "sources": []
                 }
@@ -563,25 +563,25 @@
               "episodes": [
                 {
                   "key": "Diretriz.Brasileira.de.SCA.2025.-.pt.1.m4a",
-                  "title": "",
+                  "title": "Diretriz Brasileira de Síndromes Coronarianas Agudas 2025 — Parte 1",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "Diretriz.Brasileira.de.SCA.2025.-.pt.2.m4a",
-                  "title": "",
+                  "title": "Diretriz Brasileira de Síndromes Coronarianas Agudas 2025 — Parte 2",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "IAM.conceito.e.classificacao.-.5.Consenso.ESC.IAM.2026.m4a",
-                  "title": "",
+                  "title": "IAM: Conceito e Classificação — 5º Consenso ESC 2026",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "IAM.ECG.laboratorio.e.imagem.-.5.Consenso.ESC.IAM.2026.m4a",
-                  "title": "",
+                  "title": "IAM: ECG, Laboratório e Imagem — 5º Consenso ESC 2026",
                   "description": "",
                   "sources": []
                 }
@@ -606,19 +606,19 @@
               "episodes": [
                 {
                   "key": "TOCE.-.Hernia.inguinal.-.atualizacoes.2023.m4a",
-                  "title": "",
+                  "title": "Hérnia Inguinal — Atualizações de 2023",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "TOCE.-.Hernia.inguinal.pt.1.m4a",
-                  "title": "",
+                  "title": "Hérnia Inguinal — Parte 1",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "TOCE.-.Hernia.inguinal.pt.2.m4a",
-                  "title": "",
+                  "title": "Hérnia Inguinal — Parte 2",
                   "description": "",
                   "sources": []
                 }
@@ -636,7 +636,7 @@
               "episodes": [
                 {
                   "key": "TOCE.-.CA.de.esofago.m4a",
-                  "title": "",
+                  "title": "Câncer de Esôfago",
                   "description": "",
                   "sources": []
                 }
@@ -648,7 +648,7 @@
               "episodes": [
                 {
                   "key": "TOCE.-.CA.de.Estomago.m4a",
-                  "title": "",
+                  "title": "Câncer de Estômago",
                   "description": "",
                   "sources": []
                 }
@@ -660,7 +660,7 @@
               "episodes": [
                 {
                   "key": "TOCE.-.CA.colorretal.m4a",
-                  "title": "",
+                  "title": "Câncer Colorretal",
                   "description": "",
                   "sources": []
                 }
@@ -678,7 +678,7 @@
               "episodes": [
                 {
                   "key": "As_Armadilhas_Fisiologicas_da_Cirurgia_Neonatal.m4a",
-                  "title": "",
+                  "title": "Armadilhas Fisiológicas da Cirurgia Neonatal",
                   "description": "",
                   "sources": []
                 }
@@ -773,7 +773,7 @@
               "episodes": [
                 {
                   "key": "NCS.-.2.1.-.DM.1.m4a",
-                  "title": "",
+                  "title": "Diabetes Mellitus Tipo 1",
                   "description": "",
                   "sources": []
                 }
@@ -785,7 +785,7 @@
               "episodes": [
                 {
                   "key": "NCS.-.2.1.-.DM.2.m4a",
-                  "title": "",
+                  "title": "Diabetes Mellitus Tipo 2",
                   "description": "",
                   "sources": []
                 }
@@ -797,7 +797,7 @@
               "episodes": [
                 {
                   "key": "NCS.-.2.1.-.DM.1.e.2.-.tratamento.m4a",
-                  "title": "",
+                  "title": "Tratamento do Diabetes Mellitus",
                   "description": "",
                   "sources": []
                 }
@@ -815,25 +815,25 @@
               "episodes": [
                 {
                   "key": "NCS.-.SP.2.2.-.S.Cushing.-.pt.1.m4a",
-                  "title": "",
+                  "title": "Síndrome de Cushing — Parte 1",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "NCS.-.SP.2.2.-.S.Cushing.-.pt.2.m4a",
-                  "title": "",
+                  "title": "Síndrome de Cushing — Parte 2",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "NCS.-.SP.2.2.-.S.Cushing.-.pt.3.m4a",
-                  "title": "",
+                  "title": "Síndrome de Cushing — Parte 3",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "NCS.-.SP.2.2.-.S.Cushing.-.pt.4.m4a",
-                  "title": "",
+                  "title": "Síndrome de Cushing — Parte 4",
                   "description": "",
                   "sources": []
                 }
@@ -851,13 +851,13 @@
               "episodes": [
                 {
                   "key": "PMSUS.-.Hipotireodismo.clinico.e.subclinico.-.Diagnostico.m4a",
-                  "title": "",
+                  "title": "Hipotireoidismo Clínico e Subclínico — Diagnóstico",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "PMSUS.-.Hipotireodismo.-.manejo.m4a",
-                  "title": "",
+                  "title": "Hipotireoidismo — Manejo",
                   "description": "",
                   "sources": []
                 }
@@ -869,7 +869,7 @@
               "episodes": [
                 {
                   "key": "PMSUS.-.Nodulos.tireodeos.-.diagnostico.e.manejo.m4a",
-                  "title": "",
+                  "title": "Nódulos Tireoidianos — Diagnóstico e Manejo",
                   "description": "",
                   "sources": []
                 }
@@ -887,7 +887,7 @@
               "episodes": [
                 {
                   "key": "NCS.-.SP.2.3.-.Sindrome.metabolica.m4a",
-                  "title": "",
+                  "title": "Síndrome Metabólica",
                   "description": "",
                   "sources": []
                 }
@@ -912,19 +912,19 @@
               "episodes": [
                 {
                   "key": "HMEC.-.Sindromes.hipertensivas.na.gestacao.-.pt.1.m4a",
-                  "title": "",
+                  "title": "Síndromes Hipertensivas na Gestação — Parte 1",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "HMEC.-.Sindromes.hipertensivas.na.gestacao.-.pt.2.m4a",
-                  "title": "",
+                  "title": "Síndromes Hipertensivas na Gestação — Parte 2",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "HMEC.-.Sindromes.hipertensivas.na.gestacao.-.pt.3.m4a",
-                  "title": "",
+                  "title": "Síndromes Hipertensivas na Gestação — Parte 3",
                   "description": "",
                   "sources": []
                 }
@@ -936,13 +936,13 @@
               "episodes": [
                 {
                   "key": "NCS.-.SP.1.4.-.Diagnostico_das_sindromes_hipertensivas_na_gestacao.m4a",
-                  "title": "",
+                  "title": "Diagnóstico das Síndromes Hipertensivas na Gestação",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "NCS.-.SP.1.4.-.Fisiopatologia_e_diagnostico_da_pre-eclampsia.m4a",
-                  "title": "",
+                  "title": "Fisiopatologia e Diagnóstico da Pré-eclâmpsia",
                   "description": "",
                   "sources": []
                 }
@@ -967,7 +967,7 @@
               "episodes": [
                 {
                   "key": "PMSUS.-.Crescimento.infantil.m4a",
-                  "title": "",
+                  "title": "Crescimento Infantil",
                   "description": "",
                   "sources": []
                 }
@@ -985,7 +985,7 @@
               "episodes": [
                 {
                   "key": "PMSUS.-.Puberdade.precoce.m4a",
-                  "title": "",
+                  "title": "Puberdade Precoce",
                   "description": "",
                   "sources": []
                 }
@@ -997,7 +997,7 @@
               "episodes": [
                 {
                   "key": "PMSUS.-.puberdade.tardia.m4a",
-                  "title": "",
+                  "title": "Puberdade Tardia",
                   "description": "",
                   "sources": []
                 }
@@ -1015,25 +1015,25 @@
               "episodes": [
                 {
                   "key": "SP.3.2.-.Doencas.exantematicas.da.infancia.pt.1.m4a",
-                  "title": "",
+                  "title": "Doenças Exantemáticas da Infância — Parte 1",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "SP.3.2.-.Doencas.exantematicas.da.infancia.pt.2.m4a",
-                  "title": "",
+                  "title": "Doenças Exantemáticas da Infância — Parte 2",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "SP.3.2.-.Doencas.exantematicas.da.infancia.pt.3.m4a",
-                  "title": "",
+                  "title": "Doenças Exantemáticas da Infância — Parte 3",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "SP.3.2.-.Doencas.exantematicas.da.infancia.pt.4.m4a",
-                  "title": "",
+                  "title": "Doenças Exantemáticas da Infância — Parte 4",
                   "description": "",
                   "sources": []
                 }
@@ -1051,7 +1051,7 @@
               "episodes": [
                 {
                   "key": "SP.3.3.-.LES.pt.4.m4a",
-                  "title": "LES pediátrico - Acompanhamento até a vida adulta",
+                  "title": "LES Pediátrico — Acompanhamento até a Vida Adulta",
                   "description": "",
                   "sources": []
                 }
@@ -1076,13 +1076,13 @@
               "episodes": [
                 {
                   "key": "SP.3.1.-.Fisiopatolgia.da.herpes.zoster.m4a",
-                  "title": "",
+                  "title": "Fisiopatologia do Herpes Zoster",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "SP.3.1.-.Manejo.da.herpes.zoster.m4a",
-                  "title": "",
+                  "title": "Manejo do Herpes Zoster",
                   "description": "",
                   "sources": []
                 }
@@ -1094,7 +1094,7 @@
               "episodes": [
                 {
                   "key": "SP.3.1.-.Hanseniase.m4a",
-                  "title": "",
+                  "title": "Hanseníase",
                   "description": "",
                   "sources": []
                 }
@@ -1112,19 +1112,19 @@
               "episodes": [
                 {
                   "key": "SP.3.4.-.Psoriase.pt.1.m4a",
-                  "title": "",
+                  "title": "Psoríase — Parte 1",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "SP.3.4.-.Psoriase.pt.2.m4a",
-                  "title": "",
+                  "title": "Psoríase — Parte 2",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "SP.3.4.-.Psoriase.pt.3.m4a",
-                  "title": "",
+                  "title": "Psoríase — Parte 3",
                   "description": "",
                   "sources": []
                 }
@@ -1186,19 +1186,19 @@
               "episodes": [
                 {
                   "key": "NCS.-.SP.2.3.-.Anorexia.nervosa.pt.1.m4a",
-                  "title": "",
+                  "title": "Anorexia Nervosa — Parte 1",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "NCS.-.SP.2.3.-.Anorexia.nervosa.pt.2.m4a",
-                  "title": "",
+                  "title": "Anorexia Nervosa — Parte 2",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "NCS.-.SP.2.3.-.Anorexia.nervosa.pt.3.m4a",
-                  "title": "",
+                  "title": "Anorexia Nervosa — Parte 3",
                   "description": "",
                   "sources": []
                 }
@@ -1210,7 +1210,7 @@
               "episodes": [
                 {
                   "key": "NCS.-.SP.2.3.-.Bulimina.nervosa.m4a",
-                  "title": "",
+                  "title": "Bulimia Nervosa",
                   "description": "",
                   "sources": []
                 }
@@ -1222,7 +1222,7 @@
               "episodes": [
                 {
                   "key": "NCS.-.SP.2.3.-.compulsao.alimentar.m4a",
-                  "title": "",
+                  "title": "Compulsão Alimentar",
                   "description": "",
                   "sources": []
                 }
@@ -1511,19 +1511,19 @@
               "episodes": [
                 {
                   "key": "SP.3.3.-.LES.pt.1.m4a",
-                  "title": "",
+                  "title": "Lúpus Eritematoso Sistêmico — Parte 1",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "SP.3.3.-.LES.pt.2.m4a",
-                  "title": "",
+                  "title": "Lúpus Eritematoso Sistêmico — Parte 2",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "SP.3.3.-.LES.pt.3.m4a",
-                  "title": "",
+                  "title": "Lúpus Eritematoso Sistêmico — Parte 3",
                   "description": "",
                   "sources": []
                 }
@@ -1631,7 +1631,7 @@
               "episodes": [
                 {
                   "key": "PMSUS.-.Diretriz.Brasileira.2025.e.AHA.2026.m4a",
-                  "title": "",
+                  "title": "Diretriz Brasileira de Hipertensão 2025 e AHA 2026",
                   "description": "",
                   "sources": []
                 }
@@ -1656,25 +1656,25 @@
               "episodes": [
                 {
                   "key": "NCS.-.SP.2.4.-.SOMP.pt.1.m4a",
-                  "title": "",
+                  "title": "Síndrome Ovariana Metabólica Poliendócrina (SOMP) — Parte 1",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "NCS.-.SP.2.4.-.SOMP.pt.2.m4a",
-                  "title": "",
+                  "title": "Síndrome Ovariana Metabólica Poliendócrina (SOMP) — Parte 2",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "NCS.-.SP.2.4.-.SOMP.pt.3.m4a",
-                  "title": "",
+                  "title": "Síndrome Ovariana Metabólica Poliendócrina (SOMP) — Parte 3",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "NCS.-.SP.2.4.-.SOMP.pt.4.m4a",
-                  "title": "",
+                  "title": "Síndrome Ovariana Metabólica Poliendócrina (SOMP) — Parte 4",
                   "description": "",
                   "sources": []
                 }
@@ -1699,7 +1699,7 @@
               "episodes": [
                 {
                   "key": "Epilepsia.PCDT.m4a",
-                  "title": "",
+                  "title": "Epilepsia — PCDT",
                   "description": "",
                   "sources": []
                 }
@@ -2439,19 +2439,19 @@
               "episodes": [
                 {
                   "key": "TOCE.-.Diverticulite.-.conceito.e.fisiopatologia.m4a",
-                  "title": "",
+                  "title": "Diverticulite — Conceito e Fisiopatologia",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "TOCE.-.Diverticulite.-.Manejo.cirurgico.m4a",
-                  "title": "",
+                  "title": "Diverticulite — Manejo Cirúrgico",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "TOCE.-.Diverticulite.-.Triagem.e.manejo.ambulatorial.m4a",
-                  "title": "",
+                  "title": "Diverticulite — Triagem e Manejo Ambulatorial",
                   "description": "",
                   "sources": []
                 }
@@ -2469,13 +2469,13 @@
               "episodes": [
                 {
                   "key": "TOCE.-.Colecistite.aguda.calculosa.X.acalculosa.m4a",
-                  "title": "",
+                  "title": "Colecistite Aguda Calculosa versus Acalculosa",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "TOCE.-.Manejo.de.colecisite.aguda.m4a",
-                  "title": "",
+                  "title": "Manejo da Colecistite Aguda",
                   "description": "",
                   "sources": []
                 }
@@ -2493,19 +2493,19 @@
               "episodes": [
                 {
                   "key": "TOCE.-.Fisiopatologia.e.etiologias.da.Pancreatite.aguda.m4a",
-                  "title": "",
+                  "title": "Pancreatite Aguda — Fisiopatologia e Etiologias",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "TOCE.-.Sintomas.e.diagnostico.da.Pancreatite.aguda_.m4a",
-                  "title": "",
+                  "title": "Pancreatite Aguda — Sintomas e Diagnóstico",
                   "description": "",
                   "sources": []
                 },
                 {
                   "key": "TOCE.-.Manejo.e.abordagem.da.pancreatite.aguda.m4a",
-                  "title": "",
+                  "title": "Pancreatite Aguda — Manejo e Abordagem",
                   "description": "",
                   "sources": []
                 }
@@ -2523,7 +2523,7 @@
               "episodes": [
                 {
                   "key": "TOCE.-.Manejo.de.apendicite.m4a",
-                  "title": "",
+                  "title": "Manejo da Apendicite",
                   "description": "",
                   "sources": []
                 }
@@ -2554,7 +2554,7 @@
               "episodes": [
                 {
                   "key": "UTI.-.Epilepsia.e.crises.convulsivas.m4a",
-                  "title": "",
+                  "title": "Epilepsia e Crises Convulsivas",
                   "description": "",
                   "sources": []
                 }
@@ -2572,7 +2572,7 @@
               "episodes": [
                 {
                   "key": "UTI.-.IAM.e.AVC.m4a",
-                  "title": "",
+                  "title": "IAM e AVC",
                   "description": "",
                   "sources": []
                 }
@@ -2590,7 +2590,7 @@
               "episodes": [
                 {
                   "key": "UTI.-.Trauma.e.multiplas.vitimas.m4a",
-                  "title": "",
+                  "title": "Trauma e Múltiplas Vítimas",
                   "description": "",
                   "sources": []
                 }
