@@ -17,10 +17,6 @@
 
   <style>
     @media (max-width: 650px) {
-      body {
-        padding-bottom: 155px;
-      }
-
       header {
         padding: 0.35rem 0.7rem;
       }
@@ -63,10 +59,6 @@
         width: 36px;
         height: 36px;
         min-height: 36px;
-      }
-
-      .player-container {
-        padding-bottom: 155px;
       }
 
       .player-container.is-collapsed .player-times,
@@ -304,6 +296,13 @@
     const player = document.querySelector('.player-container');
     const toggle = document.getElementById('playerToggle');
 
+    function reservePlayerSpace() {
+      const playerStyle = window.getComputedStyle(player);
+      const bottomOffset = Number.parseFloat(playerStyle.bottom) || 0;
+      const reservedSpace = player.getBoundingClientRect().height + bottomOffset + 24;
+      document.body.style.setProperty('--player-reserved-space', `${reservedSpace}px`);
+    }
+
     function syncPlayer() {
       if (mobile.matches) {
         player.classList.add('is-collapsed');
@@ -315,6 +314,7 @@
         toggle.hidden = true;
         toggle.setAttribute('aria-expanded', 'true');
       }
+      reservePlayerSpace();
     }
 
     if (toggle) {
@@ -322,9 +322,12 @@
         const expanded = player.classList.toggle('is-collapsed') === false;
         toggle.setAttribute('aria-expanded', String(expanded));
         toggle.textContent = expanded ? 'Recolher' : 'Expandir';
+        reservePlayerSpace();
       });
     }
 
+    new ResizeObserver(reservePlayerSpace).observe(player);
+    window.addEventListener('resize', reservePlayerSpace);
     mobile.addEventListener('change', syncPlayer);
     syncPlayer();
   </script>

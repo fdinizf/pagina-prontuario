@@ -69,6 +69,10 @@ header {
    MAIN
    ============================================================================ */
 
+body {
+  padding-bottom: var(--player-reserved-space, 0px);
+}
+
 main {
   width: min(1200px, 100%);
   margin: 0 auto;
@@ -200,10 +204,6 @@ footer {
 }
 
 @media (max-width: 650px) {
-  body {
-    padding-bottom: 100px;
-  }
-
   .header-inner {
     align-items: flex-start;
   }
