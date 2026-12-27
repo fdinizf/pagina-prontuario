@@ -12,4 +12,6 @@ Execute os testes com:
 node --test tests/*.test.js
 ```
 
+Os testes também são executados automaticamente em pull requests e em atualizações de `main`.
+
 A navegação do catálogo usa hash para funcionar também no caminho de subdiretório do GitHub Pages.
