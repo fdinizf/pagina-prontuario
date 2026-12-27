@@ -2,9 +2,28 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { CONFIG } from '../js/config.js';
 import { DataManager } from '../js/data.js';
+import { SpecialtyParser } from '../js/ui.js';
 
 const audioUrl = filename =>
   `https://github.com/fdinizf/pagina-prontuario/releases/download/1.0/${encodeURIComponent(filename)}`;
+
+test('hides specialties without episodes without removing them from catalog data', () => {
+  const emptySpecialty = {
+    id: 'EMPTY',
+    syndromes: [{ conditions: [{ episodes: [] }] }]
+  };
+  const populatedSpecialty = {
+    id: 'CARDIO',
+    syndromes: [{ conditions: [{ episodes: [{ key: 'IAM.m4a' }] }] }]
+  };
+  const specialties = [emptySpecialty, populatedSpecialty];
+
+  assert.deepEqual(
+    SpecialtyParser.filterSpecialtiesWithEpisodes(specialties),
+    [populatedSpecialty]
+  );
+  assert.deepEqual(specialties, [emptySpecialty, populatedSpecialty]);
+});
 
 test('builds tracks from hierarchical catalog entries with matching release assets', () => {
   DataManager.catalog = {

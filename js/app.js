@@ -303,7 +303,9 @@ function renderEpisodesList() {
 
   DOM.clear(container);
 
-  let filtered = AppState.catalog.specialties || [];
+  let filtered = SpecialtyParser.filterSpecialtiesWithEpisodes(
+    AppState.catalog.specialties || []
+  );
 
   if (AppState.searchQuery) {
     filtered = SpecialtyParser.filterSpecialties(filtered, AppState.searchQuery);

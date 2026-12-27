@@ -452,6 +452,17 @@ export const Feedback = {
  */
 export class SpecialtyParser {
   /**
+   * Filtra especialidades sem episódios sem alterar o catálogo original
+   */
+  static filterSpecialtiesWithEpisodes(specialties) {
+    return specialties.filter(specialty =>
+      specialty.syndromes?.some(syndrome =>
+        syndrome.conditions?.some(condition => condition.episodes?.length > 0)
+      )
+    );
+  }
+
+  /**
    * Converte array de especialidades em um mapa plano de tracks
    */
   static parseToTracksMap(specialties) {
